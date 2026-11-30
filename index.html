@@ -146,6 +146,13 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
 .wa svg{width:24px;height:24px}
 @media(max-width:900px){.split,.promo{grid-template-columns:minmax(0,1fr)}.cards,.news,.contact{grid-template-columns:minmax(0,1fr)}.card{min-height:340px}.timeline{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:640px){.day{grid-template-columns:minmax(0,1fr);gap:12px}.stops,.two{grid-template-columns:minmax(0,1fr)}.founder{grid-template-columns:minmax(0,1fr);text-align:center}.founder img{margin:0 auto}.wa span{display:none}.wa{padding:14px}.date{font-size:40px}}
+@media(max-width:600px){
+ .hero{display:block;min-height:0}
+ .hero>img{position:relative;inset:auto;height:auto;aspect-ratio:4/5;object-position:50% 0;margin-top:14px}
+ .hero::after{inset:auto 0;top:14px;height:auto;aspect-ratio:4/5;background:linear-gradient(180deg,transparent 60%,#0a1228 100%)}
+ .hero .in{margin-top:-40px;padding-bottom:48px}
+ .hlogo{display:none}
+}
 @media(prefers-reduced-motion:reduce){.hero>img{animation:none}html{scroll-behavior:auto}.card .bg{transition:none}}
 </style>
 </head>
