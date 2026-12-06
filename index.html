@@ -59,6 +59,8 @@ header{position:sticky;top:0;z-index:20;padding:12px max(3vw,12px)}
 .split{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(32px,5vw,72px);align-items:center}
 .photo{position:relative;border:1px solid var(--line);padding:12px;background:var(--bg2)}
 .photo img{width:100%;aspect-ratio:4/5;object-fit:cover}
+.usa .photo img{aspect-ratio:auto}
+.usa{grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr)}
 .cap{font-size:13px;color:var(--soft);margin-top:10px}
 .story p{color:var(--soft);font-size:17px;max-width:62ch}
 .story .first::first-letter{font:600 64px/0.8 "Cormorant Garamond",serif;float:left;color:var(--gold2);margin:8px 10px 0 0}
@@ -69,7 +71,7 @@ header{position:sticky;top:0;z-index:20;padding:12px max(3vw,12px)}
 .timeline span{color:var(--soft);font-size:15px}
 .founders{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:20px;margin-top:56px}
 .fph{width:150px;height:150px;border-radius:50%;border:3px solid var(--gold)}
-.fph svg{display:block}
+.ph svg{display:block}
 .founder .rip{font-style:italic;color:var(--gold2);font-size:15px;margin-top:10px}
 .motto{font:italic 500 clamp(22px,2.6vw,30px)/1.3 "Cormorant Garamond",serif;color:var(--gold2);text-align:center;max-width:44ch;margin:56px auto 0;text-wrap:balance}
 .founder{display:grid;grid-template-columns:auto minmax(0,1fr);gap:28px;align-items:center;padding:28px;background:var(--bg2);border:1px solid var(--line)}
@@ -171,7 +173,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
    <span><b>Danza de Pastores</b><small>San Martín de Porres · desde 1964</small></span>
   </a>
   <div class="menu" id="menu">
-   <a href="#historia">Historia</a><a href="#fiesta">Fiesta 2026/2027</a><a href="#recorrido">Recorrido</a><a href="#avisos">Convocatorias</a><a href="#galeria">Galería</a><a href="#contacto">Contacto</a>
+   <a href="#historia">Historia</a><a href="#fiesta">Fiesta 2026/2027</a><a href="#recorrido">Recorrido</a><a href="#eeuu">EE.UU.</a><a href="#avisos">Convocatorias</a><a href="#galeria">Galería</a><a href="#contacto">Contacto</a>
   </div>
   <a class="btn gold" href="#recorrido">Recorrido 2026/2027 ↗</a>
   <button class="burger" id="burger" aria-label="Abrir menú" aria-expanded="false">☰</button>
@@ -258,7 +260,24 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
  </div>
 </section>
 
-<section class="band alt" id="recorrido">
+<section class="band alt" id="eeuu">
+ <div class="wrap split usa">
+  <figure class="photo" style="margin:0">
+   <img src="img/eeuu.jpg" alt="Pastoras, pastores y negritos del grupo de Estados Unidos con el Niño Jesús y el estandarte de la danza" loading="lazy">
+   <figcaption class="cap">Pastores SMP en Estados Unidos, temporada 2025.</figcaption>
+  </figure>
+  <div class="story">
+   <p class="label">La tradición cruza fronteras</p>
+   <h2>Pastores SMP en <em class="g">Estados Unidos.</em></h2>
+   <p>En 2025, un grupo de devotos que vive en Estados Unidos decidió mantener viva la tradición lejos de casa. Con los mismos trajes, la misma música y la misma fe, formaron su propio grupo de pastores para adorar al Niño Jesús como se hace en San Martín de Porres desde 1964.</p>
+   <p>Así, el legado de Don Gamaniel y doña Cirina llega hoy a nuevas tierras y a nuevas familias, unidas por la devoción al Niño Jesús.</p>
+   <p class="note">Ciudad, integrantes y detalles del grupo por confirmar.</p>
+   <div class="row" style="margin-top:22px"><a class="btn" href="#galeria" data-tab="Estados Unidos">Ver fotos del grupo ↗</a></div>
+  </div>
+ </div>
+</section>
+
+<section class="band" id="recorrido">
  <div class="wrap">
   <p class="label">Recorrido 2026/2027</p>
   <h2>Por donde pasa <em class="g">el Niño.</em></h2>
@@ -268,7 +287,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
  </div>
 </section>
 
-<section class="band" id="avisos">
+<section class="band alt" id="avisos">
  <div class="wrap">
   <p class="label">Eventos, actividades y convocatorias</p>
   <h2>Lo que se viene <em class="g">esta temporada.</em></h2>
@@ -282,7 +301,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
  </div>
 </section>
 
-<section class="band alt" id="galeria">
+<section class="band" id="galeria">
  <div class="wrap">
   <p class="label">Galería</p>
   <h2>Nuestras promociones <em class="g">a través de los años.</em></h2>
@@ -342,6 +361,7 @@ const gal={
  'Los inicios':[['Primeras salidas de la danza'],['Don Gamaniel con los primeros pastores'],['El Niño en los años 60'],['Recuerdos de familia']],
  'Promoción 2024':[['Foto promoción 2024'],['Recorrido 2024'],['Pastoras 2024'],['Negritos 2024']],
  'Promoción 2025':[['img/grupo-plaza.jpg','La danza frente a la Catedral de Lima'],['Recorrido 2025'],['Pastores 2025'],['Visita a familias']],
+ 'Estados Unidos':[['img/eeuu.jpg','Grupo de pastores en Estados Unidos'],['Foto del grupo EE.UU.'],['Recorrido en EE.UU.'],['Pastoras EE.UU.']],
  'Promoción 2026/2027':[['img/portada.jpg','Pastores con el Niño Dios'],['Foto promoción 2026/2027'],['Ensayos'],['Salida de Navidad']]
 };
 const star='<svg viewBox="0 0 24 24"><path d="M12 2l2.4 7.4H22l-6.2 4.5 2.4 7.4L12 16.8 5.8 21.3l2.4-7.4L2 9.4h7.6z"/></svg>';
@@ -355,6 +375,7 @@ const show=n=>{
 tabs.innerHTML=names.map(n=>`<button role="tab" data-n="${esc(n)}">${esc(n)}</button>`).join('');
 tabs.addEventListener('click',e=>{const b=e.target.closest('button');if(b)show(b.dataset.n)});
 show(names[names.length-1]);
+document.querySelectorAll('[data-tab]').forEach(a=>a.addEventListener('click',()=>show(a.dataset.tab)));
 const step=d=>{const w=strip.firstElementChild?strip.firstElementChild.offsetWidth+16:300;strip.scrollBy({left:d*w,behavior:'smooth'})};
 document.getElementById('prev').addEventListener('click',()=>step(-1));
 document.getElementById('next').addEventListener('click',()=>step(1));
