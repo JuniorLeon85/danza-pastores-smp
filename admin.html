@@ -1,0 +1,535 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Panel · Danza de Pastores SMP</title>
+<link rel="icon" href="img/corona-mini.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600&family=Montserrat:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#3a1117;--bg2:#4a1820;--card:#5e2129;--ink:#f4ecda;--soft:#d3c6b4;--gold:#d8b25e;--gold2:#f0d48f;--line:rgba(216,178,94,.3);--ok:#7fc79a;--warn:#f0c060;--bad:#f08a7a}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Montserrat,system-ui,sans-serif}
+h1,h2,h3{font-family:"Cormorant Garamond",Georgia,serif;font-weight:600;margin:0;line-height:1.1}
+h1{font-size:28px}h2{font-size:30px;margin-bottom:6px}h3{font-size:22px}
+a{color:var(--gold2)}
+.wrap{max-width:1100px;margin:0 auto;padding:0 16px}
+.hint{font-size:13px;color:var(--soft);margin:4px 0 0}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:10px 18px;font:600 15px Montserrat,sans-serif;border:1px solid var(--gold);background:transparent;color:var(--ink);cursor:pointer;text-decoration:none;border-radius:6px}
+.btn.gold{background:var(--gold);color:#2a1406}
+.btn.small{min-height:36px;padding:6px 12px;font-size:13px}
+.btn.danger{border-color:var(--bad);color:var(--bad)}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.btn:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,button:focus-visible{outline:2px solid var(--gold2);outline-offset:2px}
+label{display:grid;gap:5px;font-size:14px;color:var(--soft)}
+input,select,textarea{font:16px Montserrat,sans-serif;padding:11px 12px;background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:6px;width:100%}
+textarea{min-height:80px;resize:vertical}
+.check{display:flex;align-items:center;gap:10px;color:var(--ink)}
+.check input{width:20px;height:20px}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
+.card{background:var(--bg2);border:1px solid var(--line);border-radius:10px;padding:20px;margin-top:16px}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.spread{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between}
+.msg{padding:12px 14px;border-radius:6px;margin-top:12px;font-size:15px}
+.msg.ok{background:rgba(127,199,154,.15);color:var(--ok)}
+.msg.err{background:rgba(240,138,122,.15);color:var(--bad)}
+.msg.info{background:rgba(216,178,94,.12);color:var(--gold2)}
+/* login */
+.login{min-height:100vh;display:grid;place-items:center;padding:20px}
+.login form{width:min(420px,100%);display:grid;gap:16px;background:var(--bg2);border:1px solid var(--line);border-radius:12px;padding:28px}
+.login img{width:120px;margin:0 auto}
+/* encabezado */
+header{background:#2a0c11;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5}
+header .wrap{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;padding-top:12px;padding-bottom:12px}
+.who{font-size:14px;color:var(--soft)}
+.space{background:var(--bg2);border:1px solid var(--line);border-radius:10px;padding:14px 16px;margin-top:16px}
+.bar{height:12px;background:var(--bg);border-radius:6px;overflow:hidden;margin-top:8px}
+.bar>div{height:100%;width:0;background:var(--ok);transition:width .4s}
+.bar.w>div{background:var(--warn)}.bar.b>div{background:var(--bad)}
+nav.tabs{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+nav.tabs button{min-height:44px;padding:8px 16px;border:1px solid var(--line);background:transparent;color:var(--soft);font:500 15px Montserrat,sans-serif;border-radius:6px;cursor:pointer}
+nav.tabs button[aria-selected=true]{background:var(--gold);color:#2a1406;border-color:var(--gold)}
+section.tab{display:none;padding-bottom:60px}section.tab.on{display:block}
+/* listas */
+.item{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;padding:14px 0;border-bottom:1px solid var(--line)}
+.item:last-child{border-bottom:0}
+.item b{font-size:17px}
+.pill{font-size:12px;font-weight:600;padding:3px 10px;border:1px solid var(--line);border-radius:20px;color:var(--gold2)}
+.pill.q{background:var(--gold);color:#2a1406}
+.pill.off{color:var(--bad);border-color:var(--bad)}
+.stops{display:grid;gap:8px;margin-top:8px}
+.stop{display:grid;grid-template-columns:minmax(0,1fr) 150px 44px;gap:8px}
+.stop button{border:1px solid var(--line);background:transparent;color:var(--bad);border-radius:6px;font-size:20px;cursor:pointer}
+/* fotos */
+.thumbs{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px;margin-top:14px}
+.thumb{background:var(--bg);border:1px solid var(--line);border-radius:8px;overflow:hidden;display:flex;flex-direction:column}
+.thumb img{width:100%;aspect-ratio:4/3;object-fit:cover}
+.thumb div{padding:8px;display:grid;gap:6px;font-size:12px;color:var(--soft)}
+.drop{border:2px dashed var(--line);border-radius:10px;padding:22px;text-align:center;margin-top:14px}
+.drop.over{border-color:var(--gold);background:rgba(216,178,94,.08)}
+.prog{font-size:14px;color:var(--soft);margin-top:10px}
+video.prev{width:100%;max-width:520px;border-radius:8px;border:1px solid var(--line);margin-top:10px}
+.cir{width:140px;height:140px;border-radius:50%;object-fit:cover;border:3px solid var(--gold)}
+@media(max-width:600px){.stop{grid-template-columns:minmax(0,1fr) 44px}.stop select{grid-column:1}.stop button{grid-row:1/3;grid-column:2}}
+</style>
+</head>
+<body>
+
+<div class="login" id="login">
+ <form id="loginForm">
+  <img src="img/logo.webp" alt="Logo S.M.P. Danza de Pastores 1964">
+  <h1 style="text-align:center">Panel de la danza</h1>
+  <label>Correo<input id="lEmail" type="email" autocomplete="username" required></label>
+  <label>Contraseña<input id="lPass" type="password" autocomplete="current-password" required></label>
+  <button class="btn gold" type="submit">Entrar</button>
+  <div id="lMsg"></div>
+  <p class="hint" style="text-align:center"><a href="index.html">← Volver a la página</a></p>
+ </form>
+</div>
+
+<div id="app" hidden>
+ <header><div class="wrap">
+  <div><h1>Panel de la danza</h1><div class="who" id="who"></div></div>
+  <div class="row"><a class="btn small" href="index.html" target="_blank" rel="noopener">Ver la página ↗</a><button class="btn small" id="salir">Salir</button></div>
+ </div></header>
+
+ <div class="wrap">
+  <div class="space">
+   <div class="spread"><b>Espacio usado</b><span id="spaceTxt">Calculando…</span></div>
+   <div class="bar" id="bar"><div></div></div>
+   <p class="hint" id="spaceHint">El espacio total es de 1 GB para fotos y video.</p>
+  </div>
+
+  <nav class="tabs" role="tablist" id="tabs">
+   <button data-t="recorrido" aria-selected="true">Recorrido</button>
+   <button data-t="avisos" aria-selected="false">Avisos y eventos</button>
+   <button data-t="fotos" aria-selected="false">Fotos</button>
+   <button data-t="portada" aria-selected="false">Portada y video</button>
+   <button data-t="usuarios" aria-selected="false" id="tabUsuarios" hidden>Usuarios</button>
+   <button data-t="cuenta" aria-selected="false">Mi cuenta</button>
+  </nav>
+  <div id="gMsg"></div>
+
+  <!-- RECORRIDO -->
+  <section class="tab on" id="t-recorrido">
+   <div class="card">
+    <div class="spread"><h2>Recorrido 2026/2027</h2><button class="btn gold" id="nuevoDia">+ Agregar día</button></div>
+    <p class="hint">Cada día con su lugar y las familias que reciben al Niño. La Quemada se marca con su casilla y sale resaltada en dorado al final.</p>
+    <div id="listaDias"></div>
+   </div>
+   <div class="card" id="formDia" hidden>
+    <h3 id="formDiaTit">Nuevo día</h3>
+    <div class="grid2" style="margin-top:14px">
+     <label>Fecha<input type="date" id="dFecha"></label>
+     <label>Lugar<input id="dLugar" placeholder="Ej. Chilca"></label>
+     <label>Hora (opcional)<input id="dHora" placeholder="Ej. 7:00 p. m."></label>
+     <label>Nota (opcional)<input id="dNota" placeholder="Ej. Punto de encuentro: parroquia"></label>
+    </div>
+    <div class="row" style="margin-top:14px;gap:24px">
+     <label class="check"><input type="checkbox" id="dQuemada"> Es la Gran Quemada</label>
+     <label class="check"><input type="checkbox" id="dVisible" checked> Mostrar en la página</label>
+    </div>
+    <h3 style="margin-top:20px">Familias</h3>
+    <p class="hint">Escribe el nombre y elige qué ofrece. El orden es el que se mostrará.</p>
+    <div class="stops" id="stops"></div>
+    <div class="row" style="margin-top:10px"><button class="btn small" id="addStop">+ Agregar familia</button></div>
+    <div class="row" style="margin-top:20px"><button class="btn gold" id="guardarDia">Guardar día</button><button class="btn" id="cancelarDia">Cancelar</button></div>
+   </div>
+  </section>
+
+  <!-- AVISOS -->
+  <section class="tab" id="t-avisos">
+   <div class="card">
+    <div class="spread"><h2>Avisos y eventos</h2><button class="btn gold" id="nuevoAviso">+ Agregar aviso</button></div>
+    <p class="hint">Convocatorias, ventas de comida, sorteos, ensayos y otros anuncios.</p>
+    <div id="listaAvisos"></div>
+   </div>
+   <div class="card" id="formAviso" hidden>
+    <h3 id="formAvisoTit">Nuevo aviso</h3>
+    <div class="grid2" style="margin-top:14px">
+     <label>Tipo<select id="aTipo"><option>Evento</option><option>Convocatoria</option><option>Aviso</option></select></label>
+     <label>Fecha (texto)<input id="aFecha" placeholder="Ej. Sábado 20 de diciembre"></label>
+    </div>
+    <label style="margin-top:14px">Título<input id="aTitulo" placeholder="Ej. Gran pollada pro fondos"></label>
+    <label style="margin-top:14px">Descripción<textarea id="aTexto" placeholder="Qué es, precio, lugar, cómo participar…"></textarea></label>
+    <label style="margin-top:14px">Enlace (opcional)<input id="aEnlace" placeholder="https://…"></label>
+    <div class="grid2" style="margin-top:14px">
+     <label>Orden<input type="number" id="aOrden" value="0"></label>
+     <label class="check" style="align-self:end"><input type="checkbox" id="aVisible" checked> Mostrar en la página</label>
+    </div>
+    <div class="row" style="margin-top:20px"><button class="btn gold" id="guardarAviso">Guardar aviso</button><button class="btn" id="cancelarAviso">Cancelar</button></div>
+   </div>
+  </section>
+
+  <!-- FOTOS -->
+  <section class="tab" id="t-fotos">
+   <div class="card">
+    <h2>Fotos por álbum</h2>
+    <p class="hint">Cada foto se achica sola al subirla (unos 300 KB) para cuidar el espacio. Las fotos originales en máxima calidad guárdalas en el Google Drive de la danza y pon el enlace del álbum.</p>
+    <div class="grid2" style="margin-top:14px">
+     <label>Álbum<select id="albumSel"></select></label>
+     <div class="row" style="align-self:end"><button class="btn small" id="nuevoAlbum">+ Nuevo álbum</button><button class="btn small" id="editAlbum">Editar álbum</button></div>
+    </div>
+    <div id="albumInfo" class="msg info"></div>
+    <div class="card" id="formAlbum" hidden style="background:var(--bg)">
+     <h3 id="formAlbumTit">Nuevo álbum</h3>
+     <div class="grid2" style="margin-top:12px">
+      <label>Nombre<input id="alNombre" placeholder="Ej. Promoción 2026/2027"></label>
+      <label>Máximo de fotos<input type="number" id="alLimite" value="40" min="1" max="200"></label>
+      <label>Enlace del álbum completo en Google Drive (opcional)<input id="alDrive" placeholder="https://drive.google.com/…"></label>
+      <label>Orden<input type="number" id="alOrden" value="0"></label>
+     </div>
+     <label class="check" style="margin-top:12px"><input type="checkbox" id="alVisible" checked> Mostrar en la página</label>
+     <div class="row" style="margin-top:16px"><button class="btn gold" id="guardarAlbum">Guardar álbum</button><button class="btn" id="cancelarAlbum">Cancelar</button><button class="btn danger" id="borrarAlbum">Borrar álbum</button></div>
+    </div>
+    <div class="drop" id="drop">
+     <p style="margin:0 0 10px"><b>Sube fotos a este álbum</b></p>
+     <p class="hint" style="margin:0 0 14px">Fotos JPG o PNG, mejor horizontales. Puedes elegir varias a la vez.</p>
+     <label class="btn gold" style="display:inline-flex">Elegir fotos<input type="file" id="fotoInput" accept="image/jpeg,image/png,image/webp" multiple hidden></label>
+     <div class="prog" id="prog"></div>
+    </div>
+    <div class="thumbs" id="thumbs"></div>
+   </div>
+  </section>
+
+  <!-- PORTADA -->
+  <section class="tab" id="t-portada">
+   <div class="card">
+    <h2>Video de portada</h2>
+    <p class="hint">Se reproduce sin sonido al abrir la página en computadora. Máximo 20 segundos y 15 MB, formato MP4. En celular se muestra la foto para no gastar datos.</p>
+    <div id="videoActual"></div>
+    <div class="row" style="margin-top:14px">
+     <label class="btn gold">Subir video<input type="file" id="videoInput" accept="video/mp4" hidden></label>
+     <button class="btn danger" id="quitarVideo" hidden>Quitar video</button>
+    </div>
+    <div class="prog" id="vProg"></div>
+   </div>
+   <div class="card">
+    <h2>Foto de doña Cirina</h2>
+    <p class="hint">Se muestra en la tarjeta de la fundadora. Mejor una foto donde se vea bien el rostro.</p>
+    <div id="cirinaActual" style="margin-top:10px"></div>
+    <div class="row" style="margin-top:14px"><label class="btn gold">Subir foto<input type="file" id="cirinaInput" accept="image/jpeg,image/png,image/webp" hidden></label></div>
+    <div class="prog" id="cProg"></div>
+   </div>
+  </section>
+
+  <!-- USUARIOS -->
+  <section class="tab" id="t-usuarios">
+   <div class="card">
+    <h2>Personas con acceso</h2>
+    <p class="hint">Para dar acceso a alguien nuevo: 1) agrégalo aquí y 2) créale su usuario en Supabase → Authentication → Users → Add user, con el mismo correo.</p>
+    <div id="listaEditores"></div>
+    <div class="grid2" style="margin-top:16px">
+     <label>Correo<input id="eEmail" type="email"></label>
+     <label>Nombre<input id="eNombre"></label>
+     <label>Rol<select id="eRol"><option value="editor">Editor (sube y edita)</option><option value="admin">Administrador (además maneja accesos)</option></select></label>
+    </div>
+    <div class="row" style="margin-top:14px"><button class="btn gold" id="addEditor">Dar acceso</button></div>
+   </div>
+  </section>
+
+  <!-- CUENTA -->
+  <section class="tab" id="t-cuenta">
+   <div class="card">
+    <h2>Cambiar mi contraseña</h2>
+    <div class="grid2" style="margin-top:14px">
+     <label>Nueva contraseña<input type="password" id="p1" autocomplete="new-password"></label>
+     <label>Repetir contraseña<input type="password" id="p2" autocomplete="new-password"></label>
+    </div>
+    <p class="hint">Mínimo 8 caracteres.</p>
+    <div class="row" style="margin-top:14px"><button class="btn gold" id="cambiarPass">Cambiar contraseña</button></div>
+   </div>
+  </section>
+ </div>
+</div>
+
+<script src="js/supabase.js"></script>
+<script src="js/config.js"></script>
+<script>
+{
+const C=window.DANZA;
+const sb=supabase.createClient(C.url,C.key);
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const pub=ruta=>sb.storage.from(C.bucket).getPublicUrl(ruta).data.publicUrl;
+const mb=b=>(b/1048576).toFixed(b<10485760?1:0)+' MB';
+const TIPOS=['Desayuno','Almuerzo','Visita','Once','Cena','Otro'];
+let yo=null, esAdmin=false, usado=0, bloqueado=false;
+
+const aviso=(t,k='ok',el='gMsg')=>{const d=$(el);d.innerHTML=t?`<div class="msg ${k}">${esc(t)}</div>`:'';if(t&&k==='ok')setTimeout(()=>{if(d.textContent===t)d.innerHTML=''},5000)};
+const fallo=(e,el)=>aviso('No se pudo completar: '+(e?.message||e),'err',el);
+
+/* ---------- sesión ---------- */
+$('loginForm').addEventListener('submit',async e=>{
+ e.preventDefault();aviso('Entrando…','info','lMsg');
+ const {error}=await sb.auth.signInWithPassword({email:$('lEmail').value.trim(),password:$('lPass').value});
+ if(error){aviso('Correo o contraseña incorrectos.','err','lMsg');return}
+ aviso('','ok','lMsg');iniciar();
+});
+$('salir').addEventListener('click',async()=>{await sb.auth.signOut();location.reload()});
+
+async function iniciar(){
+ const {data:{session}}=await sb.auth.getSession();
+ if(!session){$('login').hidden=false;$('app').hidden=true;return}
+ const email=session.user.email.toLowerCase();
+ const {data:ed,error}=await sb.from('editores').select('*').eq('email',email).maybeSingle();
+ if(error||!ed){$('login').hidden=false;$('app').hidden=true;aviso('Tu correo no tiene permiso para editar la página. Pide acceso al administrador.','err','lMsg');await sb.auth.signOut();return}
+ yo=ed;esAdmin=ed.rol==='admin';
+ $('who').textContent=`${ed.nombre||email} · ${esAdmin?'Administrador':'Editor'}`;
+ $('tabUsuarios').hidden=!esAdmin;
+ $('login').hidden=true;$('app').hidden=false;
+ espacio();cargarDias();cargarAvisos();cargarAlbumes();cargarPortada();if(esAdmin)cargarEditores();
+}
+
+/* ---------- pestañas ---------- */
+$('tabs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+ document.querySelectorAll('#tabs button').forEach(x=>x.setAttribute('aria-selected',x===b));
+ document.querySelectorAll('section.tab').forEach(s=>s.classList.toggle('on',s.id==='t-'+b.dataset.t));aviso('')});
+
+/* ---------- espacio ---------- */
+async function espacio(){
+ const {data,error}=await sb.rpc('uso_almacenamiento');
+ if(error){$('spaceTxt').textContent='No se pudo calcular';return}
+ usado=Number(data)||0;const p=Math.min(100,usado/C.limiteBytes*100);
+ $('spaceTxt').textContent=`${mb(usado)} de 1 GB (${p.toFixed(0)}%)`;
+ $('bar').className='bar'+(p>=95?' b':p>=80?' w':'');$('bar').firstElementChild.style.width=p+'%';
+ bloqueado=p>=95;
+ $('spaceHint').textContent=bloqueado?'El espacio está casi lleno: borra fotos antiguas antes de subir más.':p>=80?'Queda poco espacio: sube solo las fotos necesarias.':'El espacio total es de 1 GB para fotos y video. Cada foto ocupa unos 300 KB.';
+}
+
+/* ---------- recorrido ---------- */
+let dias=[],diaEdit=null;
+const fFecha=f=>f?new Date(f+'T12:00:00').toLocaleDateString('es-PE',{weekday:'long',day:'numeric',month:'long'}):'Sin fecha';
+async function cargarDias(){
+ const {data,error}=await sb.from('recorrido_dias').select('*,recorrido_paradas(*)').order('es_quemada').order('fecha',{nullsFirst:false});
+ if(error){fallo(error);return}
+ dias=data;
+ $('listaDias').innerHTML=dias.length?dias.map(d=>`<div class="item"><div><b>${esc(d.lugar)}</b> ${d.es_quemada?'<span class="pill q">Quemada</span>':''} ${d.visible?'':'<span class="pill off">Oculto</span>'}<div class="hint">${esc(fFecha(d.fecha))}${d.hora?' · '+esc(d.hora):''} · ${d.recorrido_paradas.length} familias</div></div><div class="row"><button class="btn small" data-ed="${d.id}">Editar</button><button class="btn small danger" data-del="${d.id}">Borrar</button></div></div>`).join(''):'<p class="hint">Todavía no hay días. Toca "Agregar día".</p>';
+}
+const stopRow=(f='',t='Visita')=>`<div class="stop"><input placeholder="Ej. Fam. Caycho" value="${esc(f)}"><select>${TIPOS.map(x=>`<option${x===t?' selected':''}>${x}</option>`).join('')}</select><button type="button" aria-label="Quitar familia">×</button></div>`;
+function abrirDia(d){
+ diaEdit=d||null;$('formDiaTit').textContent=d?'Editar día':'Nuevo día';
+ $('dFecha').value=d?.fecha||'';$('dLugar').value=d?.lugar||'';$('dHora').value=d?.hora||'';$('dNota').value=d?.nota||'';
+ $('dQuemada').checked=!!d?.es_quemada;$('dVisible').checked=d?d.visible:true;
+ const ps=(d?.recorrido_paradas||[]).sort((a,b)=>a.orden-b.orden);
+ $('stops').innerHTML=ps.length?ps.map(p=>stopRow(p.familia,p.tipo)).join(''):stopRow();
+ $('formDia').hidden=false;$('formDia').scrollIntoView({behavior:'smooth'});
+}
+$('nuevoDia').addEventListener('click',()=>abrirDia());
+$('cancelarDia').addEventListener('click',()=>{$('formDia').hidden=true});
+$('addStop').addEventListener('click',()=>$('stops').insertAdjacentHTML('beforeend',stopRow()));
+$('stops').addEventListener('click',e=>{if(e.target.tagName==='BUTTON')e.target.parentElement.remove()});
+$('listaDias').addEventListener('click',async e=>{
+ const ed=e.target.dataset.ed,del=e.target.dataset.del;
+ if(ed)abrirDia(dias.find(d=>d.id==ed));
+ if(del&&confirm('¿Borrar este día y sus familias?')){const {error}=await sb.from('recorrido_dias').delete().eq('id',del);error?fallo(error):(aviso('Día borrado.'),cargarDias())}
+});
+$('guardarDia').addEventListener('click',async()=>{
+ const lugar=$('dLugar').value.trim();if(!lugar){aviso('Escribe el lugar.','err');return}
+ const fila={fecha:$('dFecha').value||null,lugar,hora:$('dHora').value.trim()||null,nota:$('dNota').value.trim()||null,es_quemada:$('dQuemada').checked,visible:$('dVisible').checked};
+ const paradas=[...$('stops').children].map((r,i)=>({familia:r.querySelector('input').value.trim(),tipo:r.querySelector('select').value,orden:i+1})).filter(p=>p.familia);
+ $('guardarDia').disabled=true;
+ try{
+  let id=diaEdit?.id;
+  if(id){const {error}=await sb.from('recorrido_dias').update(fila).eq('id',id);if(error)throw error;
+   const {error:e2}=await sb.from('recorrido_paradas').delete().eq('dia_id',id);if(e2)throw e2}
+  else{const {data,error}=await sb.from('recorrido_dias').insert(fila).select('id').single();if(error)throw error;id=data.id}
+  if(paradas.length){const {error}=await sb.from('recorrido_paradas').insert(paradas.map(p=>({...p,dia_id:id})));if(error)throw error}
+  $('formDia').hidden=true;aviso('Día guardado. Ya se ve en la página.');cargarDias();
+ }catch(e){fallo(e)}finally{$('guardarDia').disabled=false}
+});
+
+/* ---------- avisos ---------- */
+let avisos=[],avisoEdit=null;
+async function cargarAvisos(){
+ const {data,error}=await sb.from('avisos').select('*').order('orden').order('creado',{ascending:false});
+ if(error){fallo(error);return}
+ avisos=data;
+ $('listaAvisos').innerHTML=avisos.length?avisos.map(a=>`<div class="item"><div><span class="pill">${esc(a.tipo)}</span> <b>${esc(a.titulo)}</b> ${a.visible?'':'<span class="pill off">Oculto</span>'}<div class="hint">${esc(a.fecha_texto||'')}</div></div><div class="row"><button class="btn small" data-ed="${a.id}">Editar</button><button class="btn small danger" data-del="${a.id}">Borrar</button></div></div>`).join(''):'<p class="hint">No hay avisos todavía.</p>';
+}
+function abrirAviso(a){
+ avisoEdit=a||null;$('formAvisoTit').textContent=a?'Editar aviso':'Nuevo aviso';
+ $('aTipo').value=a?.tipo||'Evento';$('aFecha').value=a?.fecha_texto||'';$('aTitulo').value=a?.titulo||'';$('aTexto').value=a?.texto||'';$('aEnlace').value=a?.enlace||'';$('aOrden').value=a?.orden??0;$('aVisible').checked=a?a.visible:true;
+ $('formAviso').hidden=false;$('formAviso').scrollIntoView({behavior:'smooth'});
+}
+$('nuevoAviso').addEventListener('click',()=>abrirAviso());
+$('cancelarAviso').addEventListener('click',()=>{$('formAviso').hidden=true});
+$('listaAvisos').addEventListener('click',async e=>{
+ const ed=e.target.dataset.ed,del=e.target.dataset.del;
+ if(ed)abrirAviso(avisos.find(a=>a.id==ed));
+ if(del&&confirm('¿Borrar este aviso?')){const {error}=await sb.from('avisos').delete().eq('id',del);error?fallo(error):(aviso('Aviso borrado.'),cargarAvisos())}
+});
+$('guardarAviso').addEventListener('click',async()=>{
+ const titulo=$('aTitulo').value.trim();if(!titulo){aviso('Escribe el título.','err');return}
+ let enlace=$('aEnlace').value.trim()||null;if(enlace&&!/^https?:\/\//i.test(enlace))enlace='https://'+enlace;
+ const fila={tipo:$('aTipo').value,fecha_texto:$('aFecha').value.trim()||null,titulo,texto:$('aTexto').value.trim()||null,enlace,orden:Number($('aOrden').value)||0,visible:$('aVisible').checked};
+ const q=avisoEdit?sb.from('avisos').update(fila).eq('id',avisoEdit.id):sb.from('avisos').insert(fila);
+ const {error}=await q;if(error){fallo(error);return}
+ $('formAviso').hidden=true;aviso('Aviso guardado. Ya se ve en la página.');cargarAvisos();
+});
+
+/* ---------- fotos ---------- */
+let albumes=[],fotos=[],albumActual=null,albumEdit=null;
+async function cargarAlbumes(sel){
+ const {data,error}=await sb.from('albumes').select('*,fotos(count)').order('orden');
+ if(error){fallo(error);return}
+ albumes=data;
+ $('albumSel').innerHTML=albumes.map(a=>`<option value="${a.id}">${esc(a.nombre)} (${a.fotos[0]?.count||0})</option>`).join('');
+ if(sel)$('albumSel').value=sel;else if(albumActual&&albumes.some(a=>a.id==albumActual))$('albumSel').value=albumActual;
+ cargarFotos();
+}
+async function cargarFotos(){
+ albumActual=Number($('albumSel').value)||null;const al=albumes.find(a=>a.id===albumActual);
+ if(!al){$('thumbs').innerHTML='';$('albumInfo').textContent='Crea un álbum para empezar.';return}
+ const {data,error}=await sb.from('fotos').select('*').eq('album_id',al.id).order('orden').order('creado');
+ if(error){fallo(error);return}
+ fotos=data;
+ $('albumInfo').textContent=`${fotos.length} de ${al.limite} fotos en este álbum${al.visible?'':' · oculto en la página'}${al.enlace_drive?' · tiene enlace a Google Drive':''}.`;
+ $('thumbs').innerHTML=fotos.map(f=>`<div class="thumb"><img src="${esc(pub(f.ruta))}" alt="" loading="lazy"><div><input data-desc="${f.id}" value="${esc(f.descripcion||'')}" placeholder="Descripción"><span>${mb(f.bytes)}</span><button class="btn small danger" data-borrar="${f.id}">Borrar</button></div></div>`).join('');
+}
+$('albumSel').addEventListener('change',cargarFotos);
+function abrirAlbum(a){
+ albumEdit=a||null;$('formAlbumTit').textContent=a?'Editar álbum':'Nuevo álbum';$('borrarAlbum').hidden=!a;
+ $('alNombre').value=a?.nombre||'';$('alLimite').value=a?.limite||40;$('alDrive').value=a?.enlace_drive||'';$('alOrden').value=a?.orden??(albumes.length+1);$('alVisible').checked=a?a.visible:true;
+ $('formAlbum').hidden=false;
+}
+$('nuevoAlbum').addEventListener('click',()=>abrirAlbum());
+$('editAlbum').addEventListener('click',()=>abrirAlbum(albumes.find(a=>a.id===albumActual)));
+$('cancelarAlbum').addEventListener('click',()=>{$('formAlbum').hidden=true});
+$('guardarAlbum').addEventListener('click',async()=>{
+ const nombre=$('alNombre').value.trim();if(!nombre){aviso('Escribe el nombre del álbum.','err');return}
+ let drive=$('alDrive').value.trim()||null;if(drive&&!/^https?:\/\//i.test(drive))drive='https://'+drive;
+ const fila={nombre,limite:Math.max(1,Number($('alLimite').value)||40),enlace_drive:drive,orden:Number($('alOrden').value)||0,visible:$('alVisible').checked};
+ const q=albumEdit?sb.from('albumes').update(fila).eq('id',albumEdit.id).select('id').single():sb.from('albumes').insert(fila).select('id').single();
+ const {data,error}=await q;if(error){fallo(error);return}
+ $('formAlbum').hidden=true;aviso('Álbum guardado.');cargarAlbumes(data.id);
+});
+$('borrarAlbum').addEventListener('click',async()=>{
+ if(!albumEdit||!confirm(`¿Borrar el álbum "${albumEdit.nombre}" y todas sus fotos?`))return;
+ const {data:fs}=await sb.from('fotos').select('ruta').eq('album_id',albumEdit.id);
+ if(fs?.length)await sb.storage.from(C.bucket).remove(fs.map(f=>f.ruta));
+ const {error}=await sb.from('albumes').delete().eq('id',albumEdit.id);if(error){fallo(error);return}
+ $('formAlbum').hidden=true;aviso('Álbum borrado.');albumActual=null;cargarAlbumes();espacio();
+});
+$('thumbs').addEventListener('click',async e=>{
+ const id=e.target.dataset.borrar;if(!id||!confirm('¿Borrar esta foto?'))return;
+ const f=fotos.find(x=>x.id==id);await sb.storage.from(C.bucket).remove([f.ruta]);
+ const {error}=await sb.from('fotos').delete().eq('id',id);if(error){fallo(error);return}
+ aviso('Foto borrada.');cargarAlbumes();espacio();
+});
+$('thumbs').addEventListener('change',async e=>{
+ const id=e.target.dataset.desc;if(!id)return;
+ const {error}=await sb.from('fotos').update({descripcion:e.target.value.trim()||null}).eq('id',id);error?fallo(error):aviso('Descripción guardada.');
+});
+
+/* achicar foto antes de subir */
+async function achicar(file,max=1600,q=.82){
+ const img=await createImageBitmap(file).catch(()=>null);
+ if(!img)throw new Error(`"${file.name}" no es una foto válida`);
+ const k=Math.min(1,max/Math.max(img.width,img.height));
+ const c=document.createElement('canvas');c.width=Math.round(img.width*k);c.height=Math.round(img.height*k);
+ c.getContext('2d').drawImage(img,0,0,c.width,c.height);
+ return await new Promise(r=>c.toBlob(r,'image/jpeg',q));
+}
+const nombreArchivo=(carpeta,ext)=>`${carpeta}/${Date.now()}-${Math.random().toString(36).slice(2,8)}.${ext}`;
+
+async function subirFotos(files){
+ const al=albumes.find(a=>a.id===albumActual);if(!al){aviso('Elige un álbum primero.','err');return}
+ if(bloqueado){aviso('El espacio está casi lleno. Borra fotos antiguas antes de subir más.','err');return}
+ files=[...files].filter(f=>f.type.startsWith('image/'));
+ const libres=al.limite-fotos.length;
+ if(libres<=0){aviso(`Este álbum ya tiene ${al.limite} fotos, que es su máximo. Borra alguna o sube el máximo en "Editar álbum".`,'err');return}
+ if(files.length>libres){aviso(`Este álbum solo admite ${libres} fotos más. Se subirán las primeras ${libres}.`,'info');files=files.slice(0,libres)}
+ let ok=0;
+ for(const [i,f] of files.entries()){
+  $('prog').textContent=`Subiendo ${i+1} de ${files.length}: ${f.name}…`;
+  try{
+   const blob=await achicar(f);
+   if(usado+blob.size>C.limiteBytes*.98)throw new Error('no queda espacio');
+   const ruta=nombreArchivo('albumes/'+al.id,'jpg');
+   const {error}=await sb.storage.from(C.bucket).upload(ruta,blob,{contentType:'image/jpeg',cacheControl:'31536000'});if(error)throw error;
+   const {error:e2}=await sb.from('fotos').insert({album_id:al.id,ruta,bytes:blob.size,orden:fotos.length+ok+1});if(e2)throw e2;
+   usado+=blob.size;ok++;
+  }catch(e){fallo(`${f.name}: ${e.message||e}`)}
+ }
+ $('prog').textContent=ok?`Listo: ${ok} foto${ok>1?'s':''} subida${ok>1?'s':''}.`:'';
+ $('fotoInput').value='';cargarAlbumes();espacio();
+}
+$('fotoInput').addEventListener('change',e=>subirFotos(e.target.files));
+const drop=$('drop');
+['dragover','dragenter'].forEach(t=>drop.addEventListener(t,e=>{e.preventDefault();drop.classList.add('over')}));
+['dragleave','drop'].forEach(t=>drop.addEventListener(t,e=>{e.preventDefault();drop.classList.remove('over')}));
+drop.addEventListener('drop',e=>subirFotos(e.dataTransfer.files));
+
+/* ---------- portada ---------- */
+let ajustes={};
+async function cargarPortada(){
+ const {data,error}=await sb.from('ajustes').select('*');if(error){fallo(error);return}
+ ajustes=Object.fromEntries(data.map(r=>[r.clave,r.valor]));
+ const v=ajustes.video_portada;
+ $('videoActual').innerHTML=v?`<video class="prev" src="${esc(pub(v))}" muted loop autoplay playsinline controls></video>`:'<p class="hint">Todavía no hay video. Mientras tanto se muestra la foto de los pastores con el Niño.</p>';
+ $('quitarVideo').hidden=!v;
+ const c=ajustes.foto_cirina;
+ $('cirinaActual').innerHTML=c?`<img class="cir" src="${esc(pub(c))}" alt="Doña Cirina Antonina Lescano">`:'<p class="hint">Todavía no hay foto.</p>';
+}
+async function guardarAjuste(clave,valor){
+ const viejo=ajustes[clave];
+ const {error}=valor===null?await sb.from('ajustes').delete().eq('clave',clave):await sb.from('ajustes').upsert({clave,valor});
+ if(error)throw error;
+ if(viejo&&viejo!==valor)await sb.storage.from(C.bucket).remove([viejo]);
+}
+const duracion=f=>new Promise(r=>{const v=document.createElement('video');v.preload='metadata';v.onloadedmetadata=()=>{r(v.duration);URL.revokeObjectURL(v.src)};v.onerror=()=>r(0);v.src=URL.createObjectURL(f)});
+$('videoInput').addEventListener('change',async e=>{
+ const f=e.target.files[0];e.target.value='';if(!f)return;
+ if(f.type!=='video/mp4'){aviso('El video debe ser MP4.','err');return}
+ if(f.size>15*1048576){aviso(`El video pesa ${mb(f.size)}. El máximo es 15 MB: recórtalo o comprímelo.`,'err');return}
+ const d=await duracion(f);if(d>21){aviso(`El video dura ${Math.round(d)} segundos. El máximo es 20.`,'err');return}
+ if(usado+f.size>C.limiteBytes*.98){aviso('No queda espacio suficiente para este video.','err');return}
+ $('vProg').textContent='Subiendo video… no cierres esta página.';
+ try{const ruta=nombreArchivo('portada','mp4');
+  const {error}=await sb.storage.from(C.bucket).upload(ruta,f,{contentType:'video/mp4',cacheControl:'31536000'});if(error)throw error;
+  await guardarAjuste('video_portada',ruta);$('vProg').textContent='';aviso('Video de portada actualizado.');cargarPortada();espacio();
+ }catch(err){$('vProg').textContent='';fallo(err)}
+});
+$('quitarVideo').addEventListener('click',async()=>{if(!confirm('¿Quitar el video de portada?'))return;try{await guardarAjuste('video_portada',null);aviso('Video quitado.');cargarPortada();espacio()}catch(e){fallo(e)}});
+$('cirinaInput').addEventListener('change',async e=>{
+ const f=e.target.files[0];e.target.value='';if(!f)return;
+ $('cProg').textContent='Subiendo foto…';
+ try{const blob=await achicar(f,800,.85);const ruta=nombreArchivo('fundadores','jpg');
+  const {error}=await sb.storage.from(C.bucket).upload(ruta,blob,{contentType:'image/jpeg',cacheControl:'31536000'});if(error)throw error;
+  await guardarAjuste('foto_cirina',ruta);$('cProg').textContent='';aviso('Foto de doña Cirina actualizada.');cargarPortada();espacio();
+ }catch(err){$('cProg').textContent='';fallo(err)}
+});
+
+/* ---------- usuarios ---------- */
+async function cargarEditores(){
+ const {data,error}=await sb.from('editores').select('*').order('creado');if(error){fallo(error);return}
+ $('listaEditores').innerHTML=data.map(u=>`<div class="item"><div><b>${esc(u.nombre||u.email)}</b> <span class="pill">${u.rol==='admin'?'Administrador':'Editor'}</span><div class="hint">${esc(u.email)}</div></div>${u.email===yo.email?'<span class="hint">Tú</span>':`<button class="btn small danger" data-quitar="${esc(u.email)}">Quitar acceso</button>`}</div>`).join('');
+}
+$('addEditor').addEventListener('click',async()=>{
+ const email=$('eEmail').value.trim().toLowerCase();if(!/^\S+@\S+\.\S+$/.test(email)){aviso('Escribe un correo válido.','err');return}
+ const {error}=await sb.from('editores').upsert({email,nombre:$('eNombre').value.trim()||null,rol:$('eRol').value});
+ if(error){fallo(error);return}
+ $('eEmail').value=$('eNombre').value='';aviso('Acceso agregado. Recuerda crearle su usuario en Supabase con el mismo correo.');cargarEditores();
+});
+$('listaEditores').addEventListener('click',async e=>{const em=e.target.dataset.quitar;if(!em||!confirm(`¿Quitar el acceso de ${em}?`))return;
+ const {error}=await sb.from('editores').delete().eq('email',em);error?fallo(error):(aviso('Acceso quitado.'),cargarEditores())});
+
+/* ---------- cuenta ---------- */
+$('cambiarPass').addEventListener('click',async()=>{
+ const a=$('p1').value,b=$('p2').value;
+ if(a.length<8){aviso('La contraseña debe tener al menos 8 caracteres.','err');return}
+ if(a!==b){aviso('Las dos contraseñas no coinciden.','err');return}
+ const {error}=await sb.auth.updateUser({password:a});if(error){fallo(error);return}
+ $('p1').value=$('p2').value='';aviso('Contraseña cambiada.');
+});
+
+iniciar();
+}
+</script>
+</body>
+</html>

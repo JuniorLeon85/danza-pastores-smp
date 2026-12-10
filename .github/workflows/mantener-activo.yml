@@ -1,0 +1,14 @@
+# Visita semanal a Supabase para que el plan gratis no pause el proyecto
+name: Mantener Supabase activo
+on:
+  schedule:
+    - cron: '17 14 * * 1'
+  workflow_dispatch:
+jobs:
+  visita:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Consultar el recorrido
+        run: |
+          curl -fsS "https://eyntzjrkgneokdifwtdd.supabase.co/rest/v1/avisos?select=id&limit=1" \
+            -H "apikey: sb_publishable_AtAF5LtS6L7Qrnzp1IE-gg_imt3FV70" > /dev/null

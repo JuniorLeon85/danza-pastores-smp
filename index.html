@@ -46,6 +46,7 @@ header{position:sticky;top:0;z-index:20;padding:12px max(3vw,12px)}
  .menu.open{display:flex}.menu a{padding:14px 20px;border-bottom:1px solid var(--line)}.burger{display:block}.nav .btn{display:none}}
 /* portada */
 .hero{position:relative;min-height:min(88vh,820px);display:flex;align-items:flex-end;overflow:hidden}
+.hero>video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .hero>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center top;animation:slow 18s ease-out both}
 @keyframes slow{from{transform:scale(1.08)}to{transform:scale(1)}}
 .hero::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(42,12,17,.7) 0%,rgba(42,12,17,.15) 55%,transparent 100%),linear-gradient(180deg,transparent 35%,rgba(42,12,17,.6) 70%,#3a1117 100%)}
@@ -223,7 +224,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
     <div><p class="label" style="margin:0">Fundador · Desde 1964</p><h3>Don Gamaniel Caycho Rueda</h3><p>Dio origen a la danza y talló con sus manos la imagen del Niño Jesús.</p><p class="rip">Partió a la casa del Señor en 2009.</p></div>
    </div>
    <div class="founder">
-    <div class="ph fph"><div><svg viewBox="0 0 24 24"><path d="M12 2l2.4 7.4H22l-6.2 4.5 2.4 7.4L12 16.8 5.8 21.3l2.4-7.4L2 9.4h7.6z"/></svg>Foto por agregar</div></div>
+    <div class="ph fph" id="fotoCirina"><div><svg viewBox="0 0 24 24"><path d="M12 2l2.4 7.4H22l-6.2 4.5 2.4 7.4L12 16.8 5.8 21.3l2.4-7.4L2 9.4h7.6z"/></svg>Foto por agregar</div></div>
     <div><p class="label" style="margin:0">Fundadora · Desde 1964</p><h3>Doña Cirina Antonina Lescano</h3><p>Junto a su esposo sembró una tradición de fe que hoy sigue viva en su familia.</p><p class="rip">Partió a la casa del Señor en 2015.</p></div>
    </div>
   </div>
@@ -291,7 +292,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
  <div class="wrap">
   <p class="label">Eventos, actividades y convocatorias</p>
   <h2>Lo que se viene <em class="g">esta temporada.</em></h2>
-  <div class="news">
+  <div class="news" id="news">
    <article class="new"><time>Diciembre 2026</time><h3>Convocatoria para pastoras y pastores</h3><p>Si quieres adorar al Niño bailando, súmate a la promoción 2026/2027. Pueden participar niños, jóvenes y adultos.</p><a href="#contacto">Quiero sumarme →</a></article>
    <article class="new"><time>Diciembre 2026</time><h3>Gran sorteo navideño</h3><p>Participa en nuestro sorteo y ayuda a la danza con los gastos del recorrido. Pronto daremos a conocer los premios.</p><a href="#contacto">Más información →</a></article>
    <article class="new"><time>Por confirmar</time><h3>Venta de comida pro fondos</h3><p>Acompáñanos y colabora con la danza. Pronto anunciaremos el plato, el precio y el lugar de entrega.</p><a href="#contacto">Hacer mi pedido →</a></article>
@@ -308,7 +309,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
   <div class="tabs" role="tablist" id="tabs"></div>
   <div class="strip" id="strip" tabindex="0" aria-label="Fotos de la promoción"></div>
   <div class="ctrl">
-   <a class="btn" href="https://www.facebook.com/danzade.pastoressmp">Ver álbum completo ↗</a>
+   <a class="btn" id="verAlbum" href="https://www.facebook.com/danzade.pastoressmp">Ver álbum completo ↗</a>
    <div class="arrows"><button id="prev" aria-label="Foto anterior">←</button><button id="next" aria-label="Foto siguiente">→</button></div>
   </div>
  </div>
@@ -335,52 +336,109 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
  </div>
 </section>
 
-<footer><div class="wrap"><img src="img/logo.webp" alt="Logo S.M.P. Danza de Pastores 1964" width="120" height="110" style="width:120px;height:auto" loading="lazy"><span>Asociación Cultural Danza de Pastores del Niño Jesús de San Martín de Porres · Lima, Perú · Desde 1964</span><span>Desde 1964, somos fe, cultura, familia y tradición.</span></div></footer>
+<footer><div class="wrap"><img src="img/logo.webp" alt="Logo S.M.P. Danza de Pastores 1964" width="120" height="110" style="width:120px;height:auto" loading="lazy"><span>Asociación Cultural Danza de Pastores del Niño Jesús de San Martín de Porres · Lima, Perú · Desde 1964</span><span>Desde 1964, somos fe, cultura, familia y tradición. · <a href="admin.html" style="color:inherit">Acceso organizadores</a></span></div></footer>
 
 <a class="wa" href="https://wa.me/51972297832"><svg viewBox="0 0 24 24" fill="#06301a" aria-hidden="true"><path d="M12 2a10 10 0 00-8.6 15.1L2 22l5-1.3A10 10 0 1012 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .1-3.3-.8-2.8-1.1-4.5-3.9-4.7-4.1-.1-.2-1.1-1.5-1.1-2.8s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.3 0 .5l-.4.6-.4.4c-.1.1-.3.3-.1.6.2.3.7 1.2 1.6 1.9 1.1.9 2 1.2 2.3 1.4.3.1.5.1.6-.1l.9-1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.2.1.8-.2 1.4z"/></svg><span>¿Quieres escribirnos?</span></a>
 
+<script src="js/supabase.js"></script>
+<script src="js/config.js"></script>
 <script>
 {
-const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const okUrl=u=>/^https?:\/\//i.test(u||'');
 
 const burger=document.getElementById('burger'),menu=document.getElementById('menu');
 burger.addEventListener('click',()=>{const o=menu.classList.toggle('open');burger.setAttribute('aria-expanded',o)});
 menu.addEventListener('click',e=>{if(e.target.tagName==='A'){menu.classList.remove('open');burger.setAttribute('aria-expanded',false)}});
 
-const days=[
+/* ---- recorrido ---- */
+const hoy=new Intl.DateTimeFormat('en-CA',{timeZone:'America/Lima'}).format(new Date());
+const meal=t=>t==='Visita'?'tag':'tag c';
+const renderDays=list=>{document.getElementById('days').innerHTML=list.map(x=>x.final?`<article class="day quema"><div class="date">${esc(x.d)}<small>${esc(x.m)}</small></div><div><span class="badge">Final del recorrido</span><div class="place">${esc(x.place)}</div><p>${esc(x.txt||'Así cerramos cada año el recorrido del Niño Dios. Fecha, hora y lugar por confirmar. ¡Te esperamos!')}</p></div></article>`:`<article class="day${x.iso===hoy?' hl':''}"><div class="date">${esc(x.d)}<small>${esc(x.m)}${x.iso===hoy?' · Hoy':''}</small></div><div><div class="place">${esc(x.place)}</div>${x.extra?`<p class="tiny" style="margin:0 0 10px">${esc(x.extra)}</p>`:''}<ul class="stops">${x.stops.map(s=>`<li><span>${esc(s[0])}</span><span class="${meal(s[1])}">${esc(s[1])}</span></li>`).join('')}</ul></div></article>`).join('')};
+renderDays([
  {d:'24',m:'Diciembre',iso:'2026-12-24',place:'San Martín de Porres',stops:[['Lugar y familias por confirmar','Salida']]},
  {d:'21',m:'Enero',iso:'2027-01-21',place:'Chilca',stops:[['Fam. Merma Caycho','Desayuno'],['Sra. Flor Gonzales','Visita'],['Sr. Floriano Huapaya','Visita'],['Sra. Mónica Méndez','Visita'],['Fam. Huapaya Caycho','Almuerzo'],['Sra. María Camacho','Visita'],['Sra. Olinda Yaya','Visita'],['Sr. Marcelo Camacho','Once']]},
- {d:'—',m:'Febrero',iso:'',place:'Próximo destino',stops:[['Familias por confirmar','Visita']]},
- {final:true,d:'Fin',m:'Cierre de temporada',iso:'',place:'Gran Quemada'}
-];
-const today=new Date().toISOString().slice(0,10);
-const meal=t=>t==='Visita'?'tag':'tag c';
-document.getElementById('days').innerHTML=days.map(x=>x.final?`<article class="day quema"><div class="date">${esc(x.d)}<small>${esc(x.m)}</small></div><div><span class="badge">Final del recorrido</span><div class="place">${esc(x.place)}</div><p>Así cerramos cada año el recorrido del Niño Dios. Fecha, hora y lugar por confirmar. ¡Te esperamos!</p></div></article>`:`<article class="day${x.iso===today?' hl':''}"><div class="date">${esc(x.d)}<small>${esc(x.m)}${x.iso===today?' · Hoy':''}</small></div><div><div class="place">${esc(x.place)}</div><ul class="stops">${x.stops.map(s=>`<li><span>${esc(s[0])}</span><span class="${meal(s[1])}">${esc(s[1])}</span></li>`).join('')}</ul></div></article>`).join('');
+ {final:true,d:'Fin',m:'Cierre de temporada',place:'Gran Quemada'}
+]);
 
-const gal={
+/* ---- galería ---- */
+const star='<svg viewBox="0 0 24 24"><path d="M12 2l2.4 7.4H22l-6.2 4.5 2.4 7.4L12 16.8 5.8 21.3l2.4-7.4L2 9.4h7.6z"/></svg>';
+const tabs=document.getElementById('tabs'),strip=document.getElementById('strip'),verAlbum=document.getElementById('verAlbum');
+const FB='https://www.facebook.com/danzade.pastoressmp';
+let gal={},drive={};
+const show=n=>{
+ if(!gal[n])return;
+ tabs.querySelectorAll('button').forEach(b=>b.setAttribute('aria-selected',b.dataset.n===n));
+ strip.innerHTML=gal[n].map(p=>p.length>1?`<figure style="margin:0"><img src="${esc(p[0])}" alt="${esc(p[1])}" loading="lazy"></figure>`:`<div class="ph"><div>${star}${esc(p[0])}</div></div>`).join('');
+ strip.scrollTo({left:0});
+ verAlbum.href=okUrl(drive[n])?drive[n]:FB;
+};
+const renderGal=(g,d,inicial)=>{gal=g;drive=d||{};const names=Object.keys(gal);
+ tabs.innerHTML=names.map(n=>`<button role="tab" data-n="${esc(n)}">${esc(n)}</button>`).join('');
+ show(inicial&&gal[inicial]?inicial:names[names.length-1])};
+renderGal({
  'Los inicios':[['Primeras salidas de la danza'],['Don Gamaniel con los primeros pastores'],['El Niño en los años 60'],['Recuerdos de familia']],
  'Promoción 2024':[['Foto promoción 2024'],['Recorrido 2024'],['Pastoras 2024'],['Negritos 2024']],
  'Promoción 2025':[['img/grupo-plaza.jpg','La danza frente a la Catedral de Lima'],['Recorrido 2025'],['Pastores 2025'],['Visita a familias']],
  'Estados Unidos':[['img/eeuu.jpg','Grupo de pastores en Estados Unidos'],['Foto del grupo EE.UU.'],['Recorrido en EE.UU.'],['Pastoras EE.UU.']],
  'Promoción 2026/2027':[['img/portada.jpg','Pastores con el Niño Dios'],['Foto promoción 2026/2027'],['Ensayos'],['Salida de Navidad']]
-};
-const star='<svg viewBox="0 0 24 24"><path d="M12 2l2.4 7.4H22l-6.2 4.5 2.4 7.4L12 16.8 5.8 21.3l2.4-7.4L2 9.4h7.6z"/></svg>';
-const tabs=document.getElementById('tabs'),strip=document.getElementById('strip');
-const names=Object.keys(gal);
-const show=n=>{
- tabs.querySelectorAll('button').forEach(b=>b.setAttribute('aria-selected',b.dataset.n===n));
- strip.innerHTML=gal[n].map(p=>p.length>1?`<figure style="margin:0"><img src="${esc(p[0])}" alt="${esc(p[1])}" loading="lazy"></figure>`:`<div class="ph"><div>${star}${esc(p[0])}</div></div>`).join('');
- strip.scrollTo({left:0});
-};
-tabs.innerHTML=names.map(n=>`<button role="tab" data-n="${esc(n)}">${esc(n)}</button>`).join('');
+});
 tabs.addEventListener('click',e=>{const b=e.target.closest('button');if(b)show(b.dataset.n)});
-show(names[names.length-1]);
 document.querySelectorAll('[data-tab]').forEach(a=>a.addEventListener('click',()=>show(a.dataset.tab)));
 const step=d=>{const w=strip.firstElementChild?strip.firstElementChild.offsetWidth+16:300;strip.scrollBy({left:d*w,behavior:'smooth'})};
 document.getElementById('prev').addEventListener('click',()=>step(-1));
 document.getElementById('next').addEventListener('click',()=>step(1));
 strip.addEventListener('keydown',e=>{if(e.key==='ArrowLeft')step(-1);if(e.key==='ArrowRight')step(1)});
 
+/* ---- datos que sube la danza desde el panel ---- */
+const cargar=async()=>{
+ if(typeof supabase==='undefined'||!window.DANZA)return;
+ const C=window.DANZA,sb=supabase.createClient(C.url,C.key,{auth:{persistSession:false}});
+ const pub=r=>sb.storage.from(C.bucket).getPublicUrl(r).data.publicUrl;
+ const mes=f=>{const t=new Date(f+'T12:00:00').toLocaleDateString('es-PE',{month:'long'});return t.charAt(0).toUpperCase()+t.slice(1)};
+ const [dR,aR,alR,ajR]=await Promise.all([
+  sb.from('recorrido_dias').select('*,recorrido_paradas(*)').eq('visible',true).order('fecha',{nullsFirst:false}),
+  sb.from('avisos').select('*').eq('visible',true).order('orden').order('creado',{ascending:false}),
+  sb.from('albumes').select('*,fotos(*)').eq('visible',true).order('orden'),
+  sb.from('ajustes').select('*')
+ ]);
+ if(!dR.error&&dR.data.length){
+  const normales=dR.data.filter(x=>!x.es_quemada),quemas=dR.data.filter(x=>x.es_quemada);
+  renderDays([
+   ...normales.map(x=>({d:x.fecha?String(Number(x.fecha.slice(8))):'—',m:x.fecha?mes(x.fecha):'Por confirmar',iso:x.fecha,place:x.lugar,
+     extra:[x.hora,x.nota].filter(Boolean).join(' · '),
+     stops:x.recorrido_paradas.sort((a,b)=>a.orden-b.orden).map(p=>[p.familia,p.tipo])})),
+   ...quemas.map(x=>({final:true,d:x.fecha?String(Number(x.fecha.slice(8))):'Fin',m:x.fecha?mes(x.fecha):'Cierre de temporada',place:'Gran Quemada',
+     txt:x.fecha||x.hora||x.nota?[x.fecha?new Date(x.fecha+'T12:00:00').toLocaleDateString('es-PE',{weekday:'long',day:'numeric',month:'long'}):'',x.hora,x.lugar!=='Gran Quemada'?x.lugar:'',x.nota].filter(Boolean).join(' · ')+'. ¡Te esperamos!':''}))
+  ]);
+ }
+ if(!aR.error&&aR.data.length){
+  const lbl={Evento:'Más información →',Convocatoria:'Quiero sumarme →',Aviso:'Consultar →'};
+  document.getElementById('news').innerHTML=aR.data.map(a=>`<article class="new"><time>${esc(a.fecha_texto||a.tipo)}</time><h3>${esc(a.titulo)}</h3><p>${esc(a.texto||'')}</p><a href="${okUrl(a.enlace)?esc(a.enlace):'#contacto'}">${lbl[a.tipo]||'Más información →'}</a></article>`).join('');
+  const nota=document.querySelector('#avisos .tiny');if(nota)nota.remove();
+ }
+ if(!alR.error&&alR.data.length){
+  const g={},d={};
+  for(const al of alR.data){
+   const fs=(al.fotos||[]).sort((a,b)=>a.orden-b.orden||a.id-b.id);
+   g[al.nombre]=fs.length?fs.map(f=>[pub(f.ruta),f.descripcion||al.nombre]):[['Fotos próximamente'],['Fotos próximamente'],['Fotos próximamente']];
+   d[al.nombre]=al.enlace_drive;
+  }
+  const actual=tabs.querySelector('[aria-selected=true]')?.dataset.n;
+  renderGal(g,d,actual);
+ }
+ if(!ajR.error){
+  const aj=Object.fromEntries(ajR.data.map(r=>[r.clave,r.valor]));
+  if(aj.foto_cirina){const ph=document.getElementById('fotoCirina');if(ph)ph.outerHTML=`<img src="${esc(pub(aj.foto_cirina))}" alt="Doña Cirina Antonina Lescano" loading="lazy">`}
+  if(aj.video_portada&&matchMedia('(min-width:601px)').matches&&!matchMedia('(prefers-reduced-motion:reduce)').matches){
+   const hero=document.querySelector('.hero'),img=hero.querySelector(':scope>img');
+   const v=document.createElement('video');Object.assign(v,{muted:true,loop:true,autoplay:true,playsInline:true,poster:img.src,src:pub(aj.video_portada)});
+   v.setAttribute('aria-hidden','true');v.addEventListener('canplay',()=>{img.style.visibility='hidden'},{once:true});
+   img.after(v);v.play().catch(()=>{});
+  }
+ }
+};
+cargar().catch(()=>{});
 }
 </script>
 </body>
