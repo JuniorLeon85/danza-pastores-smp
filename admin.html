@@ -175,6 +175,7 @@ video.prev{width:100%;max-width:520px;border-radius:8px;border:1px solid var(--l
      <div class="row" style="align-self:end"><button class="btn small" id="nuevoAlbum">+ Nuevo álbum</button><button class="btn small" id="editAlbum">Editar álbum</button></div>
     </div>
     <div id="albumInfo" class="msg info"></div>
+    <p class="hint">La foto marcada como <b>principal</b> (★) del álbum "Promoción 2026/2027" sale grande en la sección "La promoción de este año", y las 4 siguientes a su lado. La principal del álbum "Estados Unidos" sale en la sección del grupo de EE.UU.</p>
     <div class="card" id="formAlbum" hidden style="background:var(--bg)">
      <h3 id="formAlbumTit">Nuevo álbum</h3>
      <div class="grid2" style="margin-top:12px">
@@ -389,7 +390,7 @@ async function cargarFotos(){
  if(error){fallo(error);return}
  fotos=data;
  $('albumInfo').textContent=`${fotos.length} de ${al.limite} fotos en este álbum${al.visible?'':' · oculto en la página'}${al.enlace_drive?' · tiene enlace a Google Drive':''}.`;
- $('thumbs').innerHTML=fotos.map(f=>`<div class="thumb"><img src="${esc(pub(f.ruta))}" alt="" loading="lazy"><div><input data-desc="${f.id}" value="${esc(f.descripcion||'')}" placeholder="Descripción"><span>${mb(f.bytes)}</span><button class="btn small danger" data-borrar="${f.id}">Borrar</button></div></div>`).join('');
+ $('thumbs').innerHTML=fotos.map((f,i)=>`<div class="thumb"><img src="${esc(pub(f.ruta))}" alt="" loading="lazy"><div><input data-desc="${f.id}" value="${esc(f.descripcion||'')}" placeholder="Descripción"><span>${i===0?'★ Principal · ':''}${mb(f.bytes)}</span>${i===0?'':`<button class="btn small" data-prin="${f.id}">★ Hacer principal</button>`}<button class="btn small danger" data-borrar="${f.id}">Borrar</button></div></div>`).join('');
 }
 $('albumSel').addEventListener('change',cargarFotos);
 function abrirAlbum(a){
@@ -416,6 +417,8 @@ $('borrarAlbum').addEventListener('click',async()=>{
  $('formAlbum').hidden=true;aviso('Álbum borrado.');albumActual=null;cargarAlbumes();espacio();
 });
 $('thumbs').addEventListener('click',async e=>{
+ const pr=e.target.dataset.prin;
+ if(pr){const min=Math.min(...fotos.map(f=>f.orden));const {error}=await sb.from('fotos').update({orden:min-1}).eq('id',pr);error?fallo(error):(aviso('Foto principal cambiada.'),cargarFotos());return}
  const id=e.target.dataset.borrar;if(!id||!confirm('¿Borrar esta foto?'))return;
  const f=fotos.find(x=>x.id==id);await sb.storage.from(C.bucket).remove([f.ruta]);
  const {error}=await sb.from('fotos').delete().eq('id',id);if(error){fallo(error);return}

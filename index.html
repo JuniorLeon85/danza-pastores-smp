@@ -97,6 +97,7 @@ header{position:sticky;top:0;z-index:20;padding:12px max(3vw,12px)}
 .promo .big img{width:100%;height:100%;min-height:340px;object-fit:cover;border:1px solid var(--line)}
 .mini{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
 .mini .ph{aspect-ratio:1}
+.mini img{width:100%;aspect-ratio:1;object-fit:cover;border:1px solid var(--line)}
 /* recorrido */
 .days{display:grid;gap:18px;margin-top:40px}
 .day{display:grid;grid-template-columns:170px minmax(0,1fr);gap:28px;padding:28px;background:var(--bg2);border:1px solid var(--line)}
@@ -250,8 +251,8 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
   <h2>La promoción <em class="g">de este año.</em></h2>
   <p class="lead">Las pastoras, pastores, negritos y encargados que este año llevan la devoción al Niño Jesús.</p>
   <div class="promo">
-   <div class="big"><img src="img/grupo-plaza.jpg" alt="La danza reunida frente a la Catedral de Lima" loading="lazy"></div>
-   <div class="mini">
+   <div class="big"><img id="promoBig" src="img/grupo-plaza.jpg" alt="La danza reunida frente a la Catedral de Lima" loading="lazy"></div>
+   <div class="mini" id="promoMini">
     <div class="ph"><div><svg viewBox="0 0 24 24"><path d="M12 2l2.4 7.4H22l-6.2 4.5 2.4 7.4L12 16.8 5.8 21.3l2.4-7.4L2 9.4h7.6z"/></svg>Foto de las pastoras</div></div>
     <div class="ph"><div><svg viewBox="0 0 24 24"><path d="M12 2l2.4 7.4H22l-6.2 4.5 2.4 7.4L12 16.8 5.8 21.3l2.4-7.4L2 9.4h7.6z"/></svg>Foto de los pastores</div></div>
     <div class="ph"><div><svg viewBox="0 0 24 24"><path d="M12 2l2.4 7.4H22l-6.2 4.5 2.4 7.4L12 16.8 5.8 21.3l2.4-7.4L2 9.4h7.6z"/></svg>Foto de los negritos</div></div>
@@ -264,7 +265,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
 <section class="band alt" id="eeuu">
  <div class="wrap split usa">
   <figure class="photo" style="margin:0">
-   <img src="img/eeuu.jpg" alt="Pastoras, pastores y negritos del grupo de Estados Unidos con el Niño Jesús y el estandarte de la danza" loading="lazy">
+   <img id="eeuuFoto" src="img/eeuu.jpg" alt="Pastoras, pastores y negritos del grupo de Estados Unidos con el Niño Jesús y el estandarte de la danza" loading="lazy">
    <figcaption class="cap">Pastores SMP en Estados Unidos, temporada 2025.</figcaption>
   </figure>
   <div class="story">
@@ -426,6 +427,18 @@ const cargar=async()=>{
   }
   const actual=tabs.querySelector('[aria-selected=true]')?.dataset.n;
   renderGal(g,d,actual);
+  /* la promoción del año y el grupo de EE.UU. toman sus fotos de sus álbumes */
+  const fotosDe=al=>(al?.fotos||[]).slice().sort((a,b)=>a.orden-b.orden||a.id-b.id);
+  const promo=alR.data.find(a=>a.nombre.trim()==='Promoción 2026/2027')||alR.data.find(a=>/2026/.test(a.nombre));
+  const pf=fotosDe(promo);
+  if(pf.length){
+   const big=document.getElementById('promoBig');big.src=pub(pf[0].ruta);big.alt=pf[0].descripcion||promo.nombre;
+   const mini=document.getElementById('promoMini'),slots=[...mini.children];
+   pf.slice(1,5).forEach((f,i)=>{if(slots[i])slots[i].outerHTML=`<img src="${esc(pub(f.ruta))}" alt="${esc(f.descripcion||promo.nombre)}" loading="lazy">`});
+  }
+  const usa=alR.data.find(a=>/estados unidos|ee\.?\s?uu/i.test(a.nombre));
+  const uf=fotosDe(usa);
+  if(uf.length){const im=document.getElementById('eeuuFoto');im.src=pub(uf[0].ruta);im.alt=uf[0].descripcion||usa.nombre}
  }
  if(!ajR.error){
   const aj=Object.fromEntries(ajR.data.map(r=>[r.clave,r.valor]));
