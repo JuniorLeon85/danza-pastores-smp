@@ -305,7 +305,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
   <h2>Por donde pasa <em class="g">el Niño.</em></h2>
   <p class="lead">El recorrido se encuentra en coordinación. Iremos publicando cada fecha, lugar y familia que recibe al Niño Jesús conforme se confirme. El día en curso aparece resaltado.</p>
   <div class="days" id="days"></div>
-  <p class="tiny">El día de Chilca usa los datos del recorrido anterior como ejemplo; las demás fechas están por confirmar.</p>
+  
  </div>
 </section>
 
@@ -376,11 +376,8 @@ menu.addEventListener('click',e=>{if(e.target.tagName==='A'){menu.classList.remo
 const hoy=new Intl.DateTimeFormat('en-CA',{timeZone:'America/Lima'}).format(new Date());
 const meal=t=>t==='Visita'?'tag':'tag c';
 const renderDays=list=>{document.getElementById('days').innerHTML=list.map(x=>x.final?`<article class="day quema"><div class="date">${esc(x.d)}<small>${esc(x.m)}</small></div><div><span class="badge">Final del recorrido</span><div class="place">${esc(x.place)}</div><p>${esc(x.txt||'Así cerramos cada año el recorrido del Niño Dios. Fecha, hora y lugar por confirmar. ¡Te esperamos!')}</p></div></article>`:`<article class="day${x.iso===hoy?' hl':''}"><div class="date">${esc(x.d)}<small>${esc(x.m)}${x.iso===hoy?' · Hoy':''}</small></div><div><div class="place">${esc(x.place)}</div>${x.extra?`<p class="tiny" style="margin:0 0 10px">${esc(x.extra)}</p>`:''}<ul class="stops">${x.stops.map(s=>`<li><span>${esc(s[0])}</span><span class="${meal(s[1])}">${esc(s[1])}</span></li>`).join('')}</ul></div></article>`).join('')};
-renderDays([
- {d:'24',m:'Diciembre',iso:'2026-12-24',place:'San Martín de Porres',stops:[['Lugar y familias por confirmar','Salida']]},
- {d:'21',m:'Enero',iso:'2027-01-21',place:'Chilca',stops:[['Fam. Merma Caycho','Desayuno'],['Sra. Flor Gonzales','Visita'],['Sr. Floriano Huapaya','Visita'],['Sra. Mónica Méndez','Visita'],['Fam. Huapaya Caycho','Almuerzo'],['Sra. María Camacho','Visita'],['Sra. Olinda Yaya','Visita'],['Sr. Marcelo Camacho','Once']]},
- {final:true,d:'Fin',m:'Cierre de temporada',place:'Gran Quemada'}
-]);
+const vacio=()=>{document.getElementById('days').innerHTML=`<article class="day"><div class="date">✦<small>Temporada 2026/2027</small></div><div><div class="place">Recorrido en coordinación</div><p style="margin:0;color:var(--soft)">Muy pronto publicaremos las fechas, los lugares y las familias que recibirán al Niño Jesús. Al final del recorrido te esperamos en la Gran Quemada.</p></div></article>`};
+vacio();
 
 /* ---- galería ---- */
 const star='<svg viewBox="0 0 24 24"><path d="M12 2l2.4 7.4H22l-6.2 4.5 2.4 7.4L12 16.8 5.8 21.3l2.4-7.4L2 9.4h7.6z"/></svg>';
@@ -423,6 +420,7 @@ const cargar=async()=>{
   sb.from('albumes').select('*,fotos(*)').eq('visible',true).order('orden'),
   sb.from('ajustes').select('*')
  ]);
+ if(!dR.error&&!dR.data.length)vacio();
  if(!dR.error&&dR.data.length){
   const normales=dR.data.filter(x=>!x.es_quemada),quemas=dR.data.filter(x=>x.es_quemada);
   renderDays([
@@ -433,6 +431,7 @@ const cargar=async()=>{
      txt:x.fecha||x.hora||x.nota?[x.fecha?new Date(x.fecha+'T12:00:00').toLocaleDateString('es-PE',{weekday:'long',day:'numeric',month:'long'}):'',x.hora,x.lugar!=='Gran Quemada'?x.lugar:'',x.nota].filter(Boolean).join(' · ')+'. ¡Te esperamos!':''}))
   ]);
  }
+ if(!aR.error&&!aR.data.length){document.getElementById('news').innerHTML='<article class="new"><h3>Pronto más novedades</h3><p>Aquí publicaremos convocatorias, ensayos y actividades de la danza. Síguenos también en nuestras redes.</p><a href="#contacto">Ver redes →</a></article>';const nota=document.querySelector('#avisos .tiny');if(nota)nota.remove()}
  if(!aR.error&&aR.data.length){
   const lbl={Evento:'Más información →',Convocatoria:'Quiero sumarme →',Aviso:'Consultar →'};
   document.getElementById('news').innerHTML=aR.data.map(a=>`<article class="new"><time>${esc(a.fecha_texto||a.tipo)}</time><h3>${esc(a.titulo)}</h3><p>${esc(a.texto||'')}</p><a href="${okUrl(a.enlace)?esc(a.enlace):'#contacto'}">${lbl[a.tipo]||'Más información →'}</a></article>`).join('');
