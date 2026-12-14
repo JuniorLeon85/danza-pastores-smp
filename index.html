@@ -266,7 +266,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
 </header>
 
 <section class="hero" id="inicio">
- <img src="img/portada.jpg" alt="Pastoras, pastores y negritos de la danza con el Niño Dios iluminándolos desde arriba">
+ <img id="heroImg" src="img/portada.jpg" alt="Pastoras, pastores y negritos de la danza con el Niño Dios iluminándolos desde arriba">
  <div class="in wrap">
   <img class="hlogo" src="img/logo.webp" alt="Logo S.M.P. Danza de Pastores 1964" width="520" height="476">
   <p class="label">Asociación Cultural Danza de Pastores del Niño Jesús de San Martín de Porres</p>
@@ -289,7 +289,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
     <p>Hoy, son sus hijos y nietos quienes llevan adelante la agrupación, preservando las costumbres, fortaleciendo su identidad y transmitiendo a las nuevas generaciones el amor y la devoción que dieron origen a la danza. A lo largo de su trayectoria, la agrupación ha participado en festividades y encuentros culturales en diferentes localidades del Perú, llevando también su expresión artística más allá de nuestras fronteras y representando con orgullo a San Martín de Porres.</p>
    </div>
    <figure class="photo" style="margin:0">
-    <img src="img/nino-blanco.jpg" alt="Imagen del Niño Jesús de la danza, con corona dorada y vestido blanco" loading="lazy">
+    <img id="fotoNino" src="img/nino-blanco.jpg" alt="Imagen del Niño Jesús de la danza, con corona dorada y vestido blanco" loading="lazy">
     <figcaption class="cap">El Niño Jesús tallado en madera de olivo por Don Gamaniel, que acompaña a la danza en cada recorrido.</figcaption>
    </figure>
   </div>
@@ -310,7 +310,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
   </div>
   <div class="fcards">
    <div class="fcard">
-    <img src="img/fundador.jpg" alt="Don Gamaniel Caycho Rueda, fundador de la danza" loading="lazy">
+    <img id="fotoGamaniel" src="img/fundador.jpg" alt="Don Gamaniel Caycho Rueda, fundador de la danza" loading="lazy">
     <span class="vline"></span>
     <div><small>Fundador · Desde 1964</small><h3>Don Gamaniel Caycho Rueda</h3><p>Dio origen a la danza y talló con sus manos la imagen del Niño Jesús.</p><p class="rip">Partió a la casa del Señor en 2009.</p></div>
    </div>
@@ -329,9 +329,9 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
   <p class="eyebrow">Únete a la tradición</p>
   <h2>Sé parte de nuestra <em>fe</em>.</h2>
   <div class="cards">
-   <a class="card" href="#avisos"><img class="bg" src="img/grupo-plaza.jpg" alt="" loading="lazy"><small>Súmate</small><h3>Baila con nosotros</h3><p>Si quieres adorar al Niño bailando, únete a nuestras convocatorias como pastora o pastor.</p><span>Ver convocatorias →</span></a>
-   <a class="card" href="#galeria"><img class="bg" src="img/nino-blanco.jpg" alt="" loading="lazy" style="object-position:center 20%"><small>Recuerda</small><h3>Revive nuestra historia</h3><p>Fotos de cada promoción, desde los inicios hasta hoy.</p><span>Ver galería →</span></a>
-   <a class="card" href="#recorrido"><img class="bg" src="img/portada.jpg" alt="" loading="lazy"><small>Acompáñanos</small><h3>Sigue el recorrido</h3><p>Fechas, lugares y familias que recibirán al Niño esta temporada.</p><span>Ver recorrido →</span></a>
+   <a class="card" href="#avisos"><img class="bg" id="cardBaila" src="img/grupo-plaza.jpg" alt="" loading="lazy"><small>Súmate</small><h3>Baila con nosotros</h3><p>Si quieres adorar al Niño bailando, únete a nuestras convocatorias como pastora o pastor.</p><span>Ver convocatorias →</span></a>
+   <a class="card" href="#galeria"><img class="bg" id="cardHistoria" src="img/nino-blanco.jpg" alt="" loading="lazy" style="object-position:center 20%"><small>Recuerda</small><h3>Revive nuestra historia</h3><p>Fotos de cada promoción, desde los inicios hasta hoy.</p><span>Ver galería →</span></a>
+   <a class="card" href="#recorrido"><img class="bg" id="cardRecorrido" src="img/portada.jpg" alt="" loading="lazy"><small>Acompáñanos</small><h3>Sigue el recorrido</h3><p>Fechas, lugares y familias que recibirán al Niño esta temporada.</p><span>Ver recorrido →</span></a>
   </div>
  </div>
 </section>
@@ -538,6 +538,7 @@ const cargar=async()=>{
  }
  if(!ajR.error){
   const aj=Object.fromEntries(ajR.data.map(r=>[r.clave,r.valor]));
+  for(const [k,id] of [['foto_portada','heroImg'],['foto_gamaniel','fotoGamaniel'],['foto_nino','fotoNino'],['card_baila','cardBaila'],['card_historia','cardHistoria'],['card_recorrido','cardRecorrido']]){if(aj[k]){const el=document.getElementById(id);if(el)el.src=pub(aj[k])}}
   if(aj.foto_cirina){const ph=document.getElementById('fotoCirina');if(ph)ph.outerHTML=`<img src="${esc(pub(aj.foto_cirina))}" alt="Doña Cirina Antonina Lescano" loading="lazy">`}
   if(aj.video_portada&&matchMedia('(min-width:601px)').matches&&!matchMedia('(prefers-reduced-motion:reduce)').matches){
    const hero=document.querySelector('.hero'),img=hero.querySelector(':scope>img');

@@ -74,6 +74,14 @@ section.tab{display:none;padding-bottom:60px}section.tab.on{display:block}
 .prog{font-size:14px;color:var(--soft);margin-top:10px}
 video.prev{width:100%;max-width:520px;border-radius:8px;border:1px solid var(--line);margin-top:10px}
 .cir{width:140px;height:140px;border-radius:50%;object-fit:cover;border:3px solid var(--gold)}
+.slots{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:16px;margin-top:16px}
+.slot{background:var(--bg);border:1px solid var(--line);border-radius:10px;overflow:hidden;display:flex;flex-direction:column}
+.slot img{width:100%;aspect-ratio:4/3;object-fit:cover;background:var(--bg2)}
+.slot img.round{width:150px;height:150px;aspect-ratio:1;border-radius:50%;margin:16px auto 0;border:3px solid var(--gold)}
+.slot .vacio{aspect-ratio:4/3;display:grid;place-items:center;color:var(--soft);font-size:14px}
+.slot>div{padding:12px 14px;display:grid;gap:6px;flex:1}
+.slot b{font-size:15px}
+.slot .row{margin-top:auto;padding-top:6px}
 @media(max-width:600px){.stop{grid-template-columns:minmax(0,1fr) 44px}.stop select{grid-column:1}.stop button{grid-row:1/3;grid-column:2}}
 </style>
 </head>
@@ -108,7 +116,7 @@ video.prev{width:100%;max-width:520px;border-radius:8px;border:1px solid var(--l
    <button data-t="recorrido" aria-selected="true">Recorrido</button>
    <button data-t="avisos" aria-selected="false">Avisos y eventos</button>
    <button data-t="fotos" aria-selected="false">Fotos</button>
-   <button data-t="portada" aria-selected="false">Portada y video</button>
+   <button data-t="portada" aria-selected="false">Fotos de la página</button>
    <button data-t="usuarios" aria-selected="false" id="tabUsuarios" hidden>Usuarios</button>
    <button data-t="cuenta" aria-selected="false">Mi cuenta</button>
   </nav>
@@ -210,11 +218,9 @@ video.prev{width:100%;max-width:520px;border-radius:8px;border:1px solid var(--l
     <div class="prog" id="vProg"></div>
    </div>
    <div class="card">
-    <h2>Foto de doña Cirina</h2>
-    <p class="hint">Se muestra en la tarjeta de la fundadora. Mejor una foto donde se vea bien el rostro.</p>
-    <div id="cirinaActual" style="margin-top:10px"></div>
-    <div class="row" style="margin-top:14px"><label class="btn gold">Subir foto<input type="file" id="cirinaInput" accept="image/jpeg,image/png,image/webp" hidden></label></div>
-    <div class="prog" id="cProg"></div>
+    <h2>Fotos de la página</h2>
+    <p class="hint">Cambia aquí las fotos fijas de la página. Cada una se achica sola al subirla. Con "Volver a la original" se pone otra vez la foto que había al principio.</p>
+    <div class="slots" id="slots"></div>
    </div>
   </section>
 
@@ -476,8 +482,7 @@ async function cargarPortada(){
  const v=ajustes.video_portada;
  $('videoActual').innerHTML=v?`<video class="prev" src="${esc(pub(v))}" muted loop autoplay playsinline controls></video>`:'<p class="hint">Todavía no hay video. Mientras tanto se muestra la foto de los pastores con el Niño.</p>';
  $('quitarVideo').hidden=!v;
- const c=ajustes.foto_cirina;
- $('cirinaActual').innerHTML=c?`<img class="cir" src="${esc(pub(c))}" alt="Doña Cirina Antonina Lescano">`:'<p class="hint">Todavía no hay foto.</p>';
+ pintarSlots();
 }
 async function guardarAjuste(clave,valor){
  const viejo=ajustes[clave];
@@ -499,14 +504,35 @@ $('videoInput').addEventListener('change',async e=>{
  }catch(err){$('vProg').textContent='';fallo(err)}
 });
 $('quitarVideo').addEventListener('click',async()=>{if(!confirm('¿Quitar el video de portada?'))return;try{await guardarAjuste('video_portada',null);aviso('Video quitado.');cargarPortada();espacio()}catch(e){fallo(e)}});
-$('cirinaInput').addEventListener('change',async e=>{
- const f=e.target.files[0];e.target.value='';if(!f)return;
- $('cProg').textContent='Subiendo foto…';
- try{const blob=await achicar(f,800,.85);const ruta=nombreArchivo('fundadores','jpg');
+const SLOTS=[
+ {k:'foto_portada',t:'Foto de portada',h:'La foto grande del inicio. Mejor horizontal.',def:'img/portada.jpg',max:1920},
+ {k:'foto_gamaniel',t:'Don Gamaniel (fundador)',h:'Foto donde se vea bien el rostro. Sale en círculo.',def:'img/fundador.jpg',max:800,round:true},
+ {k:'foto_cirina',t:'Doña Cirina (fundadora)',h:'Foto donde se vea bien el rostro. Sale en círculo.',def:null,max:800,round:true},
+ {k:'foto_nino',t:'El Niño Jesús (Nuestra historia)',h:'La foto al lado del texto de la historia. Mejor vertical.',def:'img/nino-blanco.jpg',max:1200},
+ {k:'card_baila',t:'Tarjeta "Baila con nosotros"',h:'Fondo de la primera tarjeta de "Sé parte de nuestra fe".',def:'img/grupo-plaza.jpg',max:1200},
+ {k:'card_historia',t:'Tarjeta "Revive nuestra historia"',h:'Fondo de la segunda tarjeta.',def:'img/nino-blanco.jpg',max:1200},
+ {k:'card_recorrido',t:'Tarjeta "Sigue el recorrido"',h:'Fondo de la tercera tarjeta.',def:'img/portada.jpg',max:1200}
+];
+function pintarSlots(){
+ $('slots').innerHTML=SLOTS.map(x=>{const v=ajustes[x.k];const src=v?pub(v):x.def;
+  return `<div class="slot">${src?`<img class="${x.round?'round':''}" src="${esc(src)}" alt="">`:'<div class="vacio">Todavía no hay foto</div>'}<div><b>${esc(x.t)}</b><span class="hint" style="margin:0">${esc(x.h)}</span><div class="row"><label class="btn small gold">${src?'Cambiar foto':'Subir foto'}<input type="file" data-k="${x.k}" accept="image/jpeg,image/png,image/webp" hidden></label>${v?`<button class="btn small" data-volver="${x.k}">Volver a la original</button>`:''}</div><div class="prog" data-prog="${x.k}"></div></div></div>`}).join('');
+}
+$('slots').addEventListener('change',async e=>{
+ const k=e.target.dataset.k;if(!k)return;const f=e.target.files[0];e.target.value='';if(!f)return;
+ const x=SLOTS.find(s=>s.k===k);const pr=document.querySelector(`[data-prog="${k}"]`);
+ if(bloqueado){aviso('El espacio está casi lleno. Borra fotos antiguas antes de subir más.','err');return}
+ pr.textContent='Subiendo foto…';
+ try{const blob=await achicar(f,x.max,.85);const ruta=nombreArchivo('pagina','jpg');
   const {error}=await sb.storage.from(C.bucket).upload(ruta,blob,{contentType:'image/jpeg',cacheControl:'31536000'});if(error)throw error;
-  await guardarAjuste('foto_cirina',ruta);$('cProg').textContent='';aviso('Foto de doña Cirina actualizada.');cargarPortada();espacio();
- }catch(err){$('cProg').textContent='';fallo(err)}
+  await guardarAjuste(k,ruta);aviso(`${x.t}: foto actualizada. Ya se ve en la página.`);cargarPortada();espacio();
+ }catch(err){pr.textContent='';fallo(err)}
 });
+$('slots').addEventListener('click',async e=>{
+ const k=e.target.dataset.volver;if(!k)return;const x=SLOTS.find(s=>s.k===k);
+ if(!confirm(`¿Volver a la foto original en "${x.t}"?`))return;
+ try{await guardarAjuste(k,null);aviso('Listo, se puso la foto original.');cargarPortada();espacio()}catch(err){fallo(err)}
+});
+
 
 /* ---------- usuarios ---------- */
 async function cargarEditores(){
