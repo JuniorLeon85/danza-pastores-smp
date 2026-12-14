@@ -29,7 +29,7 @@
    PICTURE: la foto de los pastores con el Niño Dios iluminándolos desde arriba.
    COLOUR and TYPE: rojo vino RAL 3005 dominante, crema de apoyo, dorado de acento; Cormorant Garamond + Montserrat.
    LAYOUT: menú oscuro fijo, portada a pantalla completa, bandas anchas, franja dorada antes del pie. */
-:root{color-scheme:dark;--bg:#3a1117;--bg2:#4a1820;--card:#5e2129;--ink:#f4ecda;--soft:#c9c0ad;--gold:#d8b25e;--gold2:#f0d48f;--line:rgba(216,178,94,.28)}
+:root{color-scheme:dark;--deep:#36020E;--wine:#5B0A1A;--sand:#D6B88A;--ivory:#F5EBDD;--bg:#3a1117;--bg2:#4a1820;--card:#5e2129;--ink:#f4ecda;--soft:#c9c0ad;--gold:#d8b25e;--gold2:#f0d48f;--line:rgba(216,178,94,.28)}
 :root[data-theme=light],:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth;scroll-padding-top:84px}
@@ -174,6 +174,69 @@ footer{padding:40px max(5vw,16px);border-top:1px solid var(--line);color:var(--s
 footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
 .wa{position:fixed;right:18px;bottom:18px;z-index:30;display:flex;align-items:center;gap:10px;background:#25d366;color:#06301a;font-weight:600;text-decoration:none;padding:14px 22px;border-radius:40px;box-shadow:0 10px 30px rgba(0,0,0,.4)}
 .wa svg{width:24px;height:24px}
+
+/* ===== Cambios pedidos por los organizadores (dic 2026) ===== */
+.deep{background:var(--deep)}.wine{background:var(--wine)}
+.eyebrow{font:600 13px Montserrat,sans-serif;letter-spacing:.28em;text-transform:uppercase;color:var(--ivory);margin:0 0 14px}
+.deep h2,.wine h2{color:var(--ivory)}
+/* historia: línea del tiempo y fundadores */
+.legado{text-align:center}
+.legado h2 em{font-style:italic;color:var(--ivory)}
+.tl{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));position:relative;margin:52px 0 0}
+.tl::before{content:"";position:absolute;top:6px;left:10%;right:10%;height:1px;background:var(--sand);opacity:.85}
+.tl div{position:relative;padding:30px 12px 0}
+.tl div::before{content:"";position:absolute;top:0;left:50%;width:13px;height:13px;border-radius:50%;background:var(--sand);transform:translateX(-50%)}
+.tl strong{display:block;font:600 36px/1.1 "Cormorant Garamond",serif;color:var(--sand);margin-bottom:8px}
+.tl span{color:var(--ivory);font-size:15px;line-height:1.5;display:block;max-width:22ch;margin:0 auto}
+.fcards{display:grid;grid-template-columns:repeat(auto-fit,minmax(330px,1fr));gap:28px;margin-top:56px;text-align:left}
+.fcard{display:grid;grid-template-columns:auto 1px minmax(0,1fr);gap:26px;align-items:center;background:var(--deep);border-radius:24px;padding:28px 32px}
+.fcard>img,.fcard>.fimg{width:128px;height:128px;border-radius:50%;object-fit:cover;border:2px solid var(--sand)}
+.fimg{display:grid;place-items:center;color:var(--ivory)}.fimg svg{width:40px;height:40px}
+.fcard .vline{align-self:stretch;background:var(--sand);opacity:.7}
+.fcard small{display:block;font:600 11px Montserrat,sans-serif;letter-spacing:.24em;text-transform:uppercase;color:var(--ivory)}
+.fcard h3{color:var(--ivory);font-size:28px;margin:6px 0 8px}
+.fcard p{margin:0;color:var(--ivory);opacity:.92;font-size:15px}
+.fcard .rip{font-style:italic;color:var(--ivory);opacity:.85;margin-top:12px}
+.motto2{display:flex;align-items:center;gap:28px;justify-content:center;margin:56px auto 0;max-width:1000px}
+.motto2::before,.motto2::after{content:"";flex:0 0 clamp(30px,8vw,90px);height:1px;background:var(--sand)}
+.motto2 p{margin:0;font:italic 500 clamp(19px,2.2vw,25px)/1.45 "Cormorant Garamond",serif;color:var(--ivory);text-wrap:balance}
+/* tarjetas "Sé parte de nuestra fe" */
+#vivir h2 em{font-style:italic;color:var(--ivory)}
+#vivir .card{border-radius:20px;border-color:rgba(214,184,138,.35);background:var(--wine)}
+#vivir .card::before{background:linear-gradient(180deg,transparent 30%,rgba(54,2,14,.55) 58%,rgba(54,2,14,.96) 88%)}
+#vivir .card small{font-size:12px;letter-spacing:.22em;text-transform:uppercase;color:var(--ivory)}
+#vivir .card h3,#vivir .card p{color:var(--ivory)}
+#vivir .card span{color:var(--ivory);font-size:15px}
+/* Estados Unidos */
+#eeuu h2 em{color:var(--sand)}
+#eeuu .story p{color:var(--ivory);opacity:.9}
+.lugar{display:inline-flex;align-items:center;gap:10px;margin-top:18px;padding:10px 18px;border:1px solid var(--sand);border-radius:999px;color:var(--ivory);font-weight:600;letter-spacing:.06em}
+.lugar svg{width:20px;height:20px;color:var(--sand)}
+/* recorrido */
+#recorrido .lead{color:var(--ivory)}
+#recorrido .day{border-radius:20px;background:linear-gradient(135deg,rgba(91,10,26,.75),rgba(54,2,14,.6));border-color:rgba(214,184,138,.3)}
+#recorrido .day.quema{background:linear-gradient(135deg,#e7c574,#c99a3f)}
+.coord{display:grid;grid-template-columns:170px 1px minmax(0,1fr);gap:32px;align-items:center;padding:28px 36px;border-radius:20px;border:1px solid rgba(214,184,138,.3);background:linear-gradient(135deg,rgba(91,10,26,.8),rgba(54,2,14,.65))}
+.coord .ic{text-align:center;color:var(--ivory);font-size:16px;line-height:1.4}
+.coord .ic svg{width:42px;height:42px;display:block;margin:0 auto 10px}
+.coord .vline{align-self:stretch;background:var(--sand)}
+.coord h3{color:var(--ivory);font-size:clamp(26px,3vw,34px);margin:0 0 8px}
+.coord p{margin:0;color:var(--ivory);opacity:.92}
+/* contacto */
+.cto{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(32px,6vw,90px);align-items:center}
+.cto h2{font-size:clamp(52px,8vw,104px);color:var(--ivory);margin:6px 0 20px}
+.cto .intro{color:var(--ivory);font-size:18px;max-width:34ch}
+.cto ul{list-style:none;margin:0;padding:0;display:grid;gap:30px}
+.cto li small{display:block;font:600 12px Montserrat,sans-serif;letter-spacing:.24em;text-transform:uppercase;color:var(--ivory);margin-bottom:8px}
+.cto a.it,.cto div.it{display:flex;align-items:center;gap:16px;color:var(--ivory);text-decoration:none;font-size:clamp(17px,1.8vw,21px)}
+.cto .it svg{width:30px;height:30px;flex:none}
+.cto .it em{display:block;font-size:15px;opacity:.85}
+.redes{display:flex;gap:22px}
+.redes a{color:var(--ivory);width:44px;height:44px;display:grid;place-items:center}
+.redes a:hover,.cto a.it:hover{color:var(--sand)}
+.redes svg{width:36px;height:36px}
+@media(max-width:900px){.cto{grid-template-columns:minmax(0,1fr)}.tl{grid-template-columns:minmax(0,1fr);text-align:left;padding-left:34px;gap:28px}.tl::before{left:6px;right:auto;top:6px;bottom:6px;width:1px;height:auto}.tl div{padding:0 0 0 12px}.tl div::before{left:-34px;transform:none;top:8px}.tl span{margin:0;max-width:none}}
+@media(max-width:640px){.fcard{grid-template-columns:minmax(0,1fr);text-align:center;padding:26px 22px}.fcard>img,.fcard>.fimg{margin:0 auto}.fcard .vline{display:none}.coord{grid-template-columns:minmax(0,1fr);text-align:center;padding:26px 22px;gap:16px}.coord .vline{display:none}.motto2::before,.motto2::after{display:none}}
 @media(max-width:900px){.split,.promo{grid-template-columns:minmax(0,1fr)}.cards,.news,.contact{grid-template-columns:minmax(0,1fr)}.card{min-height:340px}.timeline{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:640px){.fph{margin:0 auto}.day{grid-template-columns:minmax(0,1fr);gap:12px}.stops,.two{grid-template-columns:minmax(0,1fr)}.founder{grid-template-columns:minmax(0,1fr);text-align:center}.founder img{margin:0 auto}.wa span{display:none}.wa{padding:14px}.date{font-size:40px}}
 @media(max-width:600px){
@@ -231,35 +294,43 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
    </figure>
   </div>
 
-  <div class="timeline">
+</div>
+</section>
+
+<section class="band wine legado" id="legado">
+ <div class="wrap">
+  <p class="eyebrow">Nuestra historia</p>
+  <h2>Una tradición que <em>sigue viva</em></h2>
+  <div class="tl">
    <div><strong>1964</strong><span>Don Gamaniel y doña Cirina dan origen a la danza en San Martín de Porres.</span></div>
    <div><strong>El Niño</strong><span>Don Gamaniel talla en madera de olivo la imagen del Niño Jesús.</span></div>
    <div><strong>2009</strong><span>Fallece su fundador, Don Gamaniel Caycho Rueda.</span></div>
    <div><strong>2015</strong><span>Fallece doña Cirina Antonina Lescano, fundadora.</span></div>
    <div><strong>Hoy</strong><span>Sus hijos y nietos llevan adelante la tradición.</span></div>
   </div>
-
-  <div class="founders">
-   <div class="founder">
+  <div class="fcards">
+   <div class="fcard">
     <img src="img/fundador.jpg" alt="Don Gamaniel Caycho Rueda, fundador de la danza" loading="lazy">
-    <div><p class="label" style="margin:0">Fundador · Desde 1964</p><h3>Don Gamaniel Caycho Rueda</h3><p>Dio origen a la danza y talló con sus manos la imagen del Niño Jesús.</p><p class="rip">Partió a la casa del Señor en 2009.</p></div>
+    <span class="vline"></span>
+    <div><small>Fundador · Desde 1964</small><h3>Don Gamaniel Caycho Rueda</h3><p>Dio origen a la danza y talló con sus manos la imagen del Niño Jesús.</p><p class="rip">Partió a la casa del Señor en 2009.</p></div>
    </div>
-   <div class="founder">
-    <div class="ph fph" id="fotoCirina"><div><svg viewBox="0 0 24 24"><path d="M12 2l2.4 7.4H22l-6.2 4.5 2.4 7.4L12 16.8 5.8 21.3l2.4-7.4L2 9.4h7.6z"/></svg>Foto por agregar</div></div>
-    <div><p class="label" style="margin:0">Fundadora · Desde 1964</p><h3>Doña Cirina Antonina Lescano</h3><p>Junto a su esposo sembró una tradición de fe que hoy sigue viva en su familia.</p><p class="rip">Partió a la casa del Señor en 2015.</p></div>
+   <div class="fcard">
+    <div class="fimg" id="fotoCirina"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="2"/><path d="m21 16-5-5-9 9"/></svg></div>
+    <span class="vline"></span>
+    <div><small>Fundadora · Desde 1964</small><h3>Doña Cirina Antonina Lescano</h3><p>Junto a su esposo sembró una tradición de fe que hoy sigue viva en su familia.</p><p class="rip">Partió a la casa del Señor en 2015.</p></div>
    </div>
   </div>
-  <p class="motto">Desde 1964, somos fe, cultura, familia y tradición. Un legado que comenzó con Don Gamaniel y doña Cirina, y que hoy continúa vivo en las generaciones que mantienen encendida esta historia.</p>
+  <div class="motto2"><p>Desde 1964, somos fe, cultura, familia y tradición. Un legado que comenzó con Don Gamaniel y doña Cirina, y que hoy continúa vivo en las generaciones que mantienen encendida esta historia.</p></div>
  </div>
 </section>
 
-<section class="band alt" id="vivir">
+<section class="band deep" id="vivir">
  <div class="wrap">
-  <p class="label">Únete a la tradición</p>
-  <h2>¿Cómo quieres vivir <em class="g">esta fe?</em></h2>
+  <p class="eyebrow">Únete a la tradición</p>
+  <h2>Sé parte de nuestra <em>fe</em>.</h2>
   <div class="cards">
    <a class="card" href="#avisos"><img class="bg" src="img/grupo-plaza.jpg" alt="" loading="lazy"><small>Súmate</small><h3>Baila con nosotros</h3><p>Si quieres adorar al Niño bailando, únete a nuestras convocatorias como pastora o pastor.</p><span>Ver convocatorias →</span></a>
-   <a class="card" href="#galeria"><img class="bg" src="img/nino-blanco.jpg" alt="" loading="lazy" style="object-position:center 20%"><small>Recuerdos</small><h3>Revive nuestra historia</h3><p>Fotos de cada promoción, desde los inicios hasta hoy.</p><span>Ver galería →</span></a>
+   <a class="card" href="#galeria"><img class="bg" src="img/nino-blanco.jpg" alt="" loading="lazy" style="object-position:center 20%"><small>Recuerda</small><h3>Revive nuestra historia</h3><p>Fotos de cada promoción, desde los inicios hasta hoy.</p><span>Ver galería →</span></a>
    <a class="card" href="#recorrido"><img class="bg" src="img/portada.jpg" alt="" loading="lazy"><small>Acompáñanos</small><h3>Sigue el recorrido</h3><p>Fechas, lugares y familias que recibirán al Niño esta temporada.</p><span>Ver recorrido →</span></a>
   </div>
  </div>
@@ -282,28 +353,28 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
  </div>
 </section>
 
-<section class="band alt" id="eeuu">
+<section class="band wine" id="eeuu">
  <div class="wrap split usa">
   <figure class="photo" style="margin:0">
    <img id="eeuuFoto" src="img/eeuu.jpg" alt="Pastoras, pastores y negritos del grupo de Estados Unidos con el Niño Jesús y el estandarte de la danza" loading="lazy">
-   <figcaption class="cap">Pastores SMP en Estados Unidos, temporada 2025.</figcaption>
+   <figcaption class="cap">Pastores SMP en Virginia, Estados Unidos · temporada 2025.</figcaption>
   </figure>
   <div class="story">
    <p class="label">La tradición cruza fronteras</p>
    <h2>Pastores SMP en <em class="g">Estados Unidos.</em></h2>
    <p>En 2025, por iniciativa de la familia León Bazán, un grupo de devotos que vive en Estados Unidos decidió mantener viva la tradición lejos de casa. Con los mismos trajes, la misma música y la misma fe, formaron su propio grupo de pastores para adorar al Niño Jesús como se hace en San Martín de Porres desde 1964.</p>
    <p>Así, el legado de Don Gamaniel y doña Cirina llega hoy a nuevas tierras y a nuevas familias, unidas por la devoción al Niño Jesús.</p>
-   <p class="note">Ciudad y más detalles del grupo por confirmar.</p>
+   <p class="lugar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Virginia – EE.UU.</p>
    <div class="row" style="margin-top:22px"><a class="btn" href="#galeria" data-tab="Estados Unidos">Ver fotos del grupo ↗</a></div>
   </div>
  </div>
 </section>
 
-<section class="band" id="recorrido">
+<section class="band deep" id="recorrido">
  <div class="wrap">
   <p class="label">Recorrido 2026/2027</p>
   <h2>Por donde pasa <em class="g">el Niño.</em></h2>
-  <p class="lead">El recorrido se encuentra en coordinación. Iremos publicando cada fecha, lugar y familia que recibe al Niño Jesús conforme se confirme. El día en curso aparece resaltado.</p>
+  <p class="lead">El recorrido se encuentra en coordinación. Iremos publicando cada fecha, lugar y familia que reciba al Niño Jesús conforme se confirme. El día en curso aparecerá resaltado.</p>
   <div class="days" id="days"></div>
   
  </div>
@@ -343,17 +414,23 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
  </div>
 </section>
 
-<section class="band" id="contacto">
- <div class="wrap">
-  <p class="label">Contacto</p>
-  <h2>Escríbenos.</h2>
-  <div class="contact">
-   <a href="https://wa.me/51972297832"><b>WhatsApp</b><span>+51 972 297 832</span></a>
-   <a href="mailto:danzapastoressmp@gmail.com"><b>Correo</b><span>danzapastoressmp@gmail.com</span></a>
-   <a href="https://www.facebook.com/danzade.pastoressmp"><b>Facebook</b><span>danzade.pastoressmp</span></a>
-   <a href="https://www.instagram.com/danza_de_pastores_smp/"><b>Instagram</b><span>@danza_de_pastores_smp</span></a>
-   <a href="https://www.youtube.com/@danzadepastoresdesmp-oficial"><b>YouTube</b><span>@danzadepastoresdesmp-oficial</span></a>
+<section class="band deep" id="contacto">
+ <div class="wrap cto">
+  <div>
+   <p class="eyebrow">Contacto</p>
+   <h2>Escríbenos.</h2>
+   <p class="intro">Si tienes alguna consulta o necesitas información, estaremos encantados de ayudarte.</p>
   </div>
+  <ul>
+   <li><small>Ubícanos</small><a class="it" href="https://www.google.com/maps/search/?api=1&amp;query=Jr.+Pinar+del+R%C3%ADo+2504+San+Mart%C3%ADn+de+Porres+Lima"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg><span>Jr. Pinar del Río 2504 – SMP<em>Sede Central</em></span></a></li>
+   <li><small>Escríbenos</small><a class="it" href="mailto:danzapastoressmp@gmail.com"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3.5 6.5 8.5 6.5 8.5-6.5"/></svg><span>danzapastoressmp@gmail.com</span></a></li>
+   <li><small>Conversemos</small><a class="it" href="https://wa.me/51972297832"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 00-8.6 15.1L2 22l5-1.3A10 10 0 1012 2zm0 1.8a8.2 8.2 0 11-4.2 15.3l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 0112 3.8zm5.3 12.3c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .1-3.3-.8-2.8-1.1-4.5-3.9-4.7-4.1-.1-.2-1.1-1.5-1.1-2.8s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.3 0 .5l-.4.6-.4.4c-.1.1-.3.3-.1.6.2.3.7 1.2 1.6 1.9 1.1.9 2 1.2 2.3 1.4.3.1.5.1.6-.1l.9-1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.2.1.8-.2 1.4z"/></svg><span>+51 972 297 832</span></a></li>
+   <li><small>Síguenos en</small><div class="redes">
+    <a href="https://www.instagram.com/danza_de_pastores_smp/" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1.1" fill="currentColor" stroke="none"/></svg></a>
+    <a href="https://www.facebook.com/danzade.pastoressmp" aria-label="Facebook"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M19 3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h7.3v-7H9.8v-2.8h2.5V9.1c0-2.5 1.5-3.8 3.7-3.8 1.1 0 2 .1 2.3.1v2.6h-1.6c-1.2 0-1.4.6-1.4 1.4v1.8h2.9l-.4 2.8h-2.5v7H19a2 2 0 0 0 2-2V5a2 2 0 0 0-2-2z"/></svg></a>
+    <a href="https://www.youtube.com/@danzadepastoresdesmp-oficial" aria-label="YouTube"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M23 7.2a3 3 0 0 0-2.1-2.1C19 4.6 12 4.6 12 4.6s-7 0-8.9.5A3 3 0 0 0 1 7.2 31 31 0 0 0 .5 12a31 31 0 0 0 .5 4.8 3 3 0 0 0 2.1 2.1c1.9.5 8.9.5 8.9.5s7 0 8.9-.5a3 3 0 0 0 2.1-2.1 31 31 0 0 0 .5-4.8 31 31 0 0 0-.5-4.8zM9.7 15.1V8.9l5.8 3.1z"/></svg></a>
+   </div></li>
+  </ul>
  </div>
 </section>
 
@@ -376,7 +453,7 @@ menu.addEventListener('click',e=>{if(e.target.tagName==='A'){menu.classList.remo
 const hoy=new Intl.DateTimeFormat('en-CA',{timeZone:'America/Lima'}).format(new Date());
 const meal=t=>t==='Visita'?'tag':'tag c';
 const renderDays=list=>{document.getElementById('days').innerHTML=list.map(x=>x.final?`<article class="day quema"><div class="date">${esc(x.d)}<small>${esc(x.m)}</small></div><div><span class="badge">Final del recorrido</span><div class="place">${esc(x.place)}</div><p>${esc(x.txt||'Así cerramos cada año el recorrido del Niño Dios. Fecha, hora y lugar por confirmar. ¡Te esperamos!')}</p></div></article>`:`<article class="day${x.iso===hoy?' hl':''}"><div class="date">${esc(x.d)}<small>${esc(x.m)}${x.iso===hoy?' · Hoy':''}</small></div><div><div class="place">${esc(x.place)}</div>${x.extra?`<p class="tiny" style="margin:0 0 10px">${esc(x.extra)}</p>`:''}<ul class="stops">${x.stops.map(s=>`<li><span>${esc(s[0])}</span><span class="${meal(s[1])}">${esc(s[1])}</span></li>`).join('')}</ul></div></article>`).join('')};
-const vacio=()=>{document.getElementById('days').innerHTML=`<article class="day"><div class="date">✦<small>Temporada 2026/2027</small></div><div><div class="place">Recorrido en coordinación</div><p style="margin:0;color:var(--soft)">Muy pronto publicaremos las fechas, los lugares y las familias que recibirán al Niño Jesús. Al final del recorrido te esperamos en la Gran Quemada.</p></div></article>`};
+const vacio=()=>{document.getElementById('days').innerHTML=`<div class="coord"><div class="ic"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z\"/><circle cx=\"12\" cy=\"9.5\" r=\"2.5\"/></svg>Temporada<br>2026/2027</div><span class="vline"></span><div><h3>Recorrido en coordinación</h3><p>Muy pronto publicaremos las fechas, los lugares y las familias que recibirán al Niño Jesús. Al final del recorrido te esperamos en la Gran Quemada.</p></div></div>`};
 vacio();
 
 /* ---- galería ---- */
