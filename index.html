@@ -63,6 +63,9 @@ header{position:sticky;top:0;z-index:20;padding:12px max(3vw,12px)}
 /* portada */
 .hero{position:relative;min-height:min(88vh,820px);display:flex;align-items:flex-end;overflow:hidden}
 .hero>video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.hero{background:var(--deep)}
+.hero>img,.hero>video{opacity:0;transition:opacity .7s ease}
+.hero>img.ok,.hero>video.ok{opacity:1}
 .hero>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center top;animation:slow 18s ease-out both}
 @keyframes slow{from{transform:scale(1.08)}to{transform:scale(1)}}
 .hero::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(42,12,17,.7) 0%,rgba(42,12,17,.15) 55%,transparent 100%),linear-gradient(180deg,transparent 35%,rgba(42,12,17,.6) 70%,#3a1117 100%)}
@@ -266,7 +269,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
 </header>
 
 <section class="hero" id="inicio">
- <img id="heroImg" src="img/portada.jpg" alt="Pastoras, pastores y negritos de la danza con el Niño Dios iluminándolos desde arriba">
+ <img id="heroImg" data-def="img/grupo-plaza.jpg" alt="Pastoras, pastores y negritos de la danza con el Niño Dios iluminándolos desde arriba">
  <div class="in wrap">
   <img class="hlogo" src="img/logo.webp" alt="Logo S.M.P. Danza de Pastores 1964" width="520" height="476">
   <p class="label">Asociación Cultural Danza de Pastores del Niño Jesús de San Martín de Porres</p>
@@ -331,7 +334,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
   <div class="cards">
    <a class="card" href="#avisos"><img class="bg" id="cardBaila" src="img/grupo-plaza.jpg" alt="" loading="lazy"><small>Súmate</small><h3>Baila con nosotros</h3><p>Si quieres adorar al Niño bailando, únete a nuestras convocatorias como pastora o pastor.</p><span>Ver convocatorias →</span></a>
    <a class="card" href="#galeria"><img class="bg" id="cardHistoria" src="img/nino-blanco.jpg" alt="" loading="lazy" style="object-position:center 20%"><small>Recuerda</small><h3>Revive nuestra historia</h3><p>Fotos de cada promoción, desde los inicios hasta hoy.</p><span>Ver galería →</span></a>
-   <a class="card" href="#recorrido"><img class="bg" id="cardRecorrido" src="img/portada.jpg" alt="" loading="lazy"><small>Acompáñanos</small><h3>Sigue el recorrido</h3><p>Fechas, lugares y familias que recibirán al Niño esta temporada.</p><span>Ver recorrido →</span></a>
+   <a class="card" href="#recorrido"><img class="bg" id="cardRecorrido" src="img/grupo-plaza.jpg" alt="" loading="lazy"><small>Acompáñanos</small><h3>Sigue el recorrido</h3><p>Fechas, lugares y familias que recibirán al Niño esta temporada.</p><span>Ver recorrido →</span></a>
   </div>
  </div>
 </section>
@@ -476,7 +479,7 @@ renderGal({
  'Promoción 2024':[['Foto promoción 2024'],['Recorrido 2024'],['Pastoras 2024'],['Negritos 2024']],
  'Promoción 2025':[['img/grupo-plaza.jpg','La danza frente a la Catedral de Lima'],['Recorrido 2025'],['Pastores 2025'],['Visita a familias']],
  'Estados Unidos':[['img/eeuu.jpg','Grupo de pastores en Estados Unidos'],['Foto del grupo EE.UU.'],['Recorrido en EE.UU.'],['Pastoras EE.UU.']],
- 'Promoción 2026/2027':[['img/portada.jpg','Pastores con el Niño Dios'],['Foto promoción 2026/2027'],['Ensayos'],['Salida de Navidad']]
+ 'Promoción 2026/2027':[['Foto promoción 2026/2027'],['Ensayos'],['Salida de Navidad']]
 });
 tabs.addEventListener('click',e=>{const b=e.target.closest('button');if(b)show(b.dataset.n)});
 document.querySelectorAll('[data-tab]').forEach(a=>a.addEventListener('click',()=>show(a.dataset.tab)));
@@ -485,17 +488,43 @@ document.getElementById('prev').addEventListener('click',()=>step(-1));
 document.getElementById('next').addEventListener('click',()=>step(1));
 strip.addEventListener('keydown',e=>{if(e.key==='ArrowLeft')step(-1);if(e.key==='ArrowRight')step(1)});
 
+/* ---- portada: sin foto fija; usa la última conocida y luego la del panel ---- */
+const hero=document.querySelector('.hero'),heroImg=document.getElementById('heroImg');
+heroImg.addEventListener('load',()=>heroImg.classList.add('ok'));
+const KEY='danzaPortada';
+let guardada=null;try{guardada=JSON.parse(localStorage.getItem(KEY)||'null')}catch(e){}
+const ponFoto=u=>{if(u&&heroImg.getAttribute('src')!==u)heroImg.src=u};
+const ponVideo=u=>{
+ if(!u||!matchMedia('(min-width:601px)').matches||matchMedia('(prefers-reduced-motion:reduce)').matches)return;
+ let v=hero.querySelector(':scope>video');if(v&&v.dataset.u===u)return;if(v)v.remove();
+ v=document.createElement('video');Object.assign(v,{muted:true,loop:true,autoplay:true,playsInline:true,src:u});v.dataset.u=u;
+ v.setAttribute('aria-hidden','true');v.addEventListener('canplay',()=>{v.classList.add('ok')},{once:true});
+ heroImg.after(v);v.play().catch(()=>{});
+};
+if(guardada){ponFoto(guardada.img);ponVideo(guardada.video)}
+const porDefecto=()=>{if(!heroImg.getAttribute('src'))heroImg.src=heroImg.dataset.def};
+setTimeout(porDefecto,3500);
+
 /* ---- datos que sube la danza desde el panel ---- */
 const cargar=async()=>{
- if(typeof supabase==='undefined'||!window.DANZA)return;
+ if(typeof supabase==='undefined'||!window.DANZA){porDefecto();return}
  const C=window.DANZA,sb=supabase.createClient(C.url,C.key,{auth:{persistSession:false}});
  const pub=r=>sb.storage.from(C.bucket).getPublicUrl(r).data.publicUrl;
  const mes=f=>{const t=new Date(f+'T12:00:00').toLocaleDateString('es-PE',{month:'long'});return t.charAt(0).toUpperCase()+t.slice(1)};
+ const ajP=sb.from('ajustes').select('*');
+ ajP.then(r=>{
+  if(r.error){porDefecto();return}
+  const aj=Object.fromEntries(r.data.map(x=>[x.clave,x.valor]));
+  const img=aj.foto_portada?pub(aj.foto_portada):heroImg.dataset.def,video=aj.video_portada?pub(aj.video_portada):null;
+  ponFoto(img);ponVideo(video);
+  if(!video){const v=hero.querySelector(':scope>video');if(v)v.remove()}
+  try{localStorage.setItem(KEY,JSON.stringify({img,video}))}catch(e){}
+ },porDefecto);
  const [dR,aR,alR,ajR]=await Promise.all([
   sb.from('recorrido_dias').select('*,recorrido_paradas(*)').eq('visible',true).order('fecha',{nullsFirst:false}),
   sb.from('avisos').select('*').eq('visible',true).order('orden').order('creado',{ascending:false}),
   sb.from('albumes').select('*,fotos(*)').eq('visible',true).order('orden'),
-  sb.from('ajustes').select('*')
+  ajP
  ]);
  if(!dR.error&&!dR.data.length)vacio();
  if(!dR.error&&dR.data.length){
@@ -538,14 +567,8 @@ const cargar=async()=>{
  }
  if(!ajR.error){
   const aj=Object.fromEntries(ajR.data.map(r=>[r.clave,r.valor]));
-  for(const [k,id] of [['foto_portada','heroImg'],['foto_gamaniel','fotoGamaniel'],['foto_nino','fotoNino'],['card_baila','cardBaila'],['card_historia','cardHistoria'],['card_recorrido','cardRecorrido']]){if(aj[k]){const el=document.getElementById(id);if(el)el.src=pub(aj[k])}}
+  for(const [k,id] of [['foto_gamaniel','fotoGamaniel'],['foto_nino','fotoNino'],['card_baila','cardBaila'],['card_historia','cardHistoria'],['card_recorrido','cardRecorrido']]){if(aj[k]){const el=document.getElementById(id);if(el)el.src=pub(aj[k])}}
   if(aj.foto_cirina){const ph=document.getElementById('fotoCirina');if(ph)ph.outerHTML=`<img src="${esc(pub(aj.foto_cirina))}" alt="Doña Cirina Antonina Lescano" loading="lazy">`}
-  if(aj.video_portada&&matchMedia('(min-width:601px)').matches&&!matchMedia('(prefers-reduced-motion:reduce)').matches){
-   const hero=document.querySelector('.hero'),img=hero.querySelector(':scope>img');
-   const v=document.createElement('video');Object.assign(v,{muted:true,loop:true,autoplay:true,playsInline:true,poster:img.src,src:pub(aj.video_portada)});
-   v.setAttribute('aria-hidden','true');v.addEventListener('canplay',()=>{img.style.visibility='hidden'},{once:true});
-   img.after(v);v.play().catch(()=>{});
-  }
  }
 };
 cargar().catch(()=>{});
