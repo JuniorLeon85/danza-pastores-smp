@@ -135,7 +135,8 @@ header{position:sticky;top:0;z-index:20;padding:12px max(3vw,12px)}
 .tiny{font-size:13px;color:var(--soft);margin-top:14px}
 /* noticias */
 .news{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:20px;margin-top:40px}
-.new{padding:28px;border:1px solid var(--line);background:var(--bg);display:flex;flex-direction:column;gap:10px}
+.new{padding:28px;border:1px solid rgba(214,184,138,.3);border-radius:20px;background:linear-gradient(135deg,rgba(91,10,26,.8),rgba(54,2,14,.65));display:flex;flex-direction:column;gap:10px}
+.new h3,.new p{color:var(--ivory)}
 .new time{color:var(--gold);font-size:13px;font-weight:600}
 .new p{color:var(--soft);margin:0;flex:1}
 .new a{color:var(--gold2);font-weight:600;font-size:14px;text-decoration:none}
@@ -341,9 +342,9 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
 
 <section class="band" id="fiesta">
  <div class="wrap">
-  <p class="label">Fiesta 2026/2027</p>
-  <h2>La promoción <em class="g">de este año.</em></h2>
-  <p class="lead">Las pastoras, pastores, negritos y encargados que este año llevan la devoción al Niño Jesús.</p>
+  <p class="label" data-txt="fiesta_etiqueta">Fiesta 2026/2027</p>
+  <h2 data-txt="fiesta_titulo">La promoción <em class="g">de este año.</em></h2>
+  <p class="lead" data-txt="fiesta_texto">Las pastoras, pastores, negritos y encargados que este año llevan la devoción al Niño Jesús.</p>
   <div class="promo">
    <div class="big"><img id="promoBig" src="img/grupo-plaza.jpg" alt="La danza reunida frente a la Catedral de Lima" loading="lazy"></div>
    <div class="mini" id="promoMini">
@@ -375,9 +376,9 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
 
 <section class="band deep" id="recorrido">
  <div class="wrap">
-  <p class="label">Recorrido 2026/2027</p>
-  <h2>Por donde pasa <em class="g">el Niño.</em></h2>
-  <p class="lead">El recorrido se encuentra en coordinación. Iremos publicando cada fecha, lugar y familia que reciba al Niño Jesús conforme se confirme. El día en curso aparecerá resaltado.</p>
+  <p class="label" data-txt="recorrido_etiqueta">Recorrido 2026/2027</p>
+  <h2 data-txt="recorrido_titulo">Por donde pasa <em class="g">el Niño.</em></h2>
+  <p class="lead" data-txt="recorrido_texto">El recorrido se encuentra en coordinación. Iremos publicando cada fecha, lugar y familia que reciba al Niño Jesús conforme se confirme. El día en curso aparecerá resaltado.</p>
   <div class="days" id="days"></div>
   
  </div>
@@ -385,8 +386,9 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
 
 <section class="band alt" id="avisos">
  <div class="wrap">
-  <p class="label">Eventos, actividades y convocatorias</p>
-  <h2>Lo que se viene <em class="g">esta temporada.</em></h2>
+  <p class="label" data-txt="avisos_etiqueta">Eventos, actividades y convocatorias</p>
+  <h2 data-txt="avisos_titulo">Lo que se viene <em class="g">esta temporada.</em></h2>
+  <p class="lead" data-txt="avisos_texto" hidden></p>
   <div class="news" id="news">
    <article class="new"><time>Diciembre 2026</time><h3>Convocatoria para pastoras y pastores</h3><p>Si quieres adorar al Niño bailando, súmate a la promoción 2026/2027. Pueden participar niños, jóvenes y adultos.</p><a href="#contacto">Quiero sumarme →</a></article>
    <article class="new"><time>Diciembre 2026</time><h3>Gran sorteo navideño</h3><p>Participa en nuestro sorteo y ayuda a la danza con los gastos del recorrido. Pronto daremos a conocer los premios.</p><a href="#contacto">Más información →</a></article>
@@ -456,7 +458,8 @@ menu.addEventListener('click',e=>{if(e.target.tagName==='A'){menu.classList.remo
 const hoy=new Intl.DateTimeFormat('en-CA',{timeZone:'America/Lima'}).format(new Date());
 const meal=t=>t==='Visita'?'tag':'tag c';
 const renderDays=list=>{document.getElementById('days').innerHTML=list.map(x=>x.final?`<article class="day quema"><div class="date">${esc(x.d)}<small>${esc(x.m)}</small></div><div><span class="badge">Final del recorrido</span><div class="place">${esc(x.place)}</div><p>${esc(x.txt||'Así cerramos cada año el recorrido del Niño Dios. Fecha, hora y lugar por confirmar. ¡Te esperamos!')}</p></div></article>`:`<article class="day${x.iso===hoy?' hl':''}"><div class="date">${esc(x.d)}<small>${esc(x.m)}${x.iso===hoy?' · Hoy':''}</small></div><div><div class="place">${esc(x.place)}</div>${x.extra?`<p class="tiny" style="margin:0 0 10px">${esc(x.extra)}</p>`:''}<ul class="stops">${x.stops.map(s=>`<li><span>${esc(s[0])}</span><span class="${meal(s[1])}">${esc(s[1])}</span></li>`).join('')}</ul></div></article>`).join('')};
-const vacio=()=>{document.getElementById('days').innerHTML=`<div class="coord"><div class="ic"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z\"/><circle cx=\"12\" cy=\"9.5\" r=\"2.5\"/></svg>Temporada<br>2026/2027</div><span class="vline"></span><div><h3>Recorrido en coordinación</h3><p>Muy pronto publicaremos las fechas, los lugares y las familias que recibirán al Niño Jesús. Al final del recorrido te esperamos en la Gran Quemada.</p></div></div>`};
+let TXT={};
+const vacio=()=>{document.getElementById('days').innerHTML=`<div class="coord"><div class="ic"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z\"/><circle cx=\"12\" cy=\"9.5\" r=\"2.5\"/></svg>Temporada<br>2026/2027</div><span class="vline"></span><div><h3>${esc(TXT.recorrido_aviso_titulo||'Recorrido en coordinación')}</h3><p>${esc(TXT.recorrido_aviso_texto||'Muy pronto publicaremos las fechas, los lugares y las familias que recibirán al Niño Jesús. Al final del recorrido te esperamos en la Gran Quemada.')}</p></div></div>`};
 vacio();
 
 /* ---- galería ---- */
@@ -516,6 +519,15 @@ const cargar=async()=>{
   if(r.error){porDefecto();return}
   const aj=Object.fromEntries(r.data.map(x=>[x.clave,x.valor]));
   const img=aj.foto_portada?pub(aj.foto_portada):heroImg.dataset.def,video=aj.video_portada?pub(aj.video_portada):null;
+  TXT=aj;
+  document.querySelectorAll('[data-txt]').forEach(el=>{
+   const v=aj['txt_'+el.dataset.txt];if(v==null)return;
+   if(el.tagName==='H2')el.innerHTML=esc(v).replace(/\*([^*]+)\*/g,'<em class="g">$1</em>');
+   else el.innerHTML=esc(v).replace(/\n/g,'<br>');
+   if(el.hasAttribute('hidden'))el.hidden=!v.trim();
+  });
+  ['recorrido_aviso_titulo','recorrido_aviso_texto'].forEach(k=>{if(aj['txt_'+k]!=null)TXT[k]=aj['txt_'+k]});
+  if(document.querySelector('#days .coord'))vacio();
   ponFoto(img);ponVideo(video);
   if(!video){const v=hero.querySelector(':scope>video');if(v)v.remove()}
   try{localStorage.setItem(KEY,JSON.stringify({img,video}))}catch(e){}

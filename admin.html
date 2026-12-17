@@ -117,6 +117,7 @@ video.prev{width:100%;max-width:520px;border-radius:8px;border:1px solid var(--l
    <button data-t="avisos" aria-selected="false">Avisos y eventos</button>
    <button data-t="fotos" aria-selected="false">Fotos</button>
    <button data-t="portada" aria-selected="false">Fotos de la página</button>
+   <button data-t="textos" aria-selected="false">Textos</button>
    <button data-t="usuarios" aria-selected="false" id="tabUsuarios" hidden>Usuarios</button>
    <button data-t="cuenta" aria-selected="false">Mi cuenta</button>
   </nav>
@@ -221,6 +222,16 @@ video.prev{width:100%;max-width:520px;border-radius:8px;border:1px solid var(--l
     <h2>Fotos de la página</h2>
     <p class="hint">Cambia aquí las fotos fijas de la página. Cada una se achica sola al subirla. Con "Volver a la original" se pone otra vez la foto que había al principio.</p>
     <div class="slots" id="slots"></div>
+   </div>
+  </section>
+
+  <!-- TEXTOS -->
+  <section class="tab" id="t-textos">
+   <div class="card">
+    <h2>Textos de la página</h2>
+    <p class="hint">Cambia los títulos y textos de estas secciones. En los títulos, la parte que escribas entre asteriscos sale en dorado e inclinada. Por ejemplo: Por donde pasa *el Niño.*</p>
+    <div id="textosForm"></div>
+    <div class="row" style="margin-top:20px"><button class="btn gold" id="guardarTextos">Guardar textos</button><button class="btn" id="restaurarTextos">Volver a los textos originales</button></div>
    </div>
   </section>
 
@@ -482,7 +493,7 @@ async function cargarPortada(){
  const v=ajustes.video_portada;
  $('videoActual').innerHTML=v?`<video class="prev" src="${esc(pub(v))}" muted loop autoplay playsinline controls></video>`:'<p class="hint">Todavía no hay video. Mientras tanto se muestra la foto de portada.</p>';
  $('quitarVideo').hidden=!v;
- pintarSlots();
+ pintarSlots();pintarTextos();
 }
 async function guardarAjuste(clave,valor){
  const viejo=ajustes[clave];
@@ -533,6 +544,38 @@ $('slots').addEventListener('click',async e=>{
  try{await guardarAjuste(k,null);aviso('Listo, se puso la foto original.');cargarPortada();espacio()}catch(err){fallo(err)}
 });
 
+
+/* ---------- textos ---------- */
+const TEXTOS=[
+ {sec:'Fiesta: La promoción de este año',campos:[
+  ['fiesta_etiqueta','Etiqueta pequeña','Fiesta 2026/2027'],
+  ['fiesta_titulo','Título','La promoción *de este año.*'],
+  ['fiesta_texto','Texto','Las pastoras, pastores, negritos y encargados que este año llevan la devoción al Niño Jesús.',true]]},
+ {sec:'Recorrido: Por donde pasa el Niño',campos:[
+  ['recorrido_etiqueta','Etiqueta pequeña','Recorrido 2026/2027'],
+  ['recorrido_titulo','Título','Por donde pasa *el Niño.*'],
+  ['recorrido_texto','Texto','El recorrido se encuentra en coordinación. Iremos publicando cada fecha, lugar y familia que reciba al Niño Jesús conforme se confirme. El día en curso aparecerá resaltado.',true],
+  ['recorrido_aviso_titulo','Cuadro cuando aún no hay fechas: título','Recorrido en coordinación'],
+  ['recorrido_aviso_texto','Cuadro cuando aún no hay fechas: texto','Muy pronto publicaremos las fechas, los lugares y las familias que recibirán al Niño Jesús. Al final del recorrido te esperamos en la Gran Quemada.',true]]},
+ {sec:'Avisos: Lo que se viene esta temporada',campos:[
+  ['avisos_etiqueta','Etiqueta pequeña','Eventos, actividades y convocatorias'],
+  ['avisos_titulo','Título','Lo que se viene *esta temporada.*'],
+  ['avisos_texto','Texto debajo del título (opcional, déjalo vacío si no quieres texto)','',true]]}
+];
+function pintarTextos(){
+ $('textosForm').innerHTML=TEXTOS.map(g=>`<h3 style="margin-top:22px">${esc(g.sec)}</h3><div style="display:grid;gap:12px;margin-top:10px">${g.campos.map(([k,l,d,largo])=>{const v=ajustes['txt_'+k]??d;return `<label>${esc(l)}${largo?`<textarea data-tk="${k}">${esc(v)}</textarea>`:`<input data-tk="${k}" value="${esc(v)}">`}</label>`}).join('')}</div>`).join('')+'<p class="hint" style="margin-top:14px">Los cuadros de cada aviso (título, fecha y descripción) se cambian en la pestaña "Avisos y eventos".</p>';
+}
+$('guardarTextos').addEventListener('click',async()=>{
+ const filas=[...document.querySelectorAll('[data-tk]')].map(el=>({clave:'txt_'+el.dataset.tk,valor:el.value.trim()}));
+ const {error}=await sb.from('ajustes').upsert(filas);if(error){fallo(error);return}
+ aviso('Textos guardados. Ya se ven en la página.');cargarPortada();
+});
+$('restaurarTextos').addEventListener('click',async()=>{
+ if(!confirm('¿Volver a poner todos los textos originales?'))return;
+ const claves=TEXTOS.flatMap(g=>g.campos.map(c=>'txt_'+c[0]));
+ const {error}=await sb.from('ajustes').delete().in('clave',claves);if(error){fallo(error);return}
+ aviso('Se pusieron los textos originales.');cargarPortada();
+});
 
 /* ---------- usuarios ---------- */
 async function cargarEditores(){
